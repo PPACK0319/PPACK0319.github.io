@@ -254,7 +254,7 @@ window.PORTFOLIO_CONTENT = {
           "width": 1920,
           "height": 1053,
           "alt": "K-뉴딜 아카데미 10대 그룹 간담회 화면과 U자형 테이블을 준비한 행사장",
-          "caption": "K-뉴딜 아카데미 10대 그룹 간담회 행사장 세팅",
+          "caption": "10대 그룹 간담회 행사장 세팅",
           "kind": "photo"
         },
         {
@@ -262,15 +262,7 @@ window.PORTFOLIO_CONTENT = {
           "width": 1920,
           "height": 1440,
           "alt": "K-뉴딜 아카데미 10대 그룹 간담회 행사명과 일자가 적힌 배너",
-          "caption": "행사장 배너와 간담회 안내",
-          "kind": "photo"
-        },
-        {
-          "src": "./assets/media/k-newdeal-ten-group-preparation-guide-20261204-v1.webp",
-          "width": 1920,
-          "height": 1280,
-          "alt": "자료와 생수를 놓은 좌석 세팅 및 간담회 회의실 입구 안내 화면",
-          "caption": "좌석 세팅과 회의실 입구 안내",
+          "caption": "10대 그룹 간담회 배너",
           "kind": "photo"
         }
       ],
@@ -356,7 +348,7 @@ window.PORTFOLIO_CONTENT = {
         {
           "id": "education",
           "label": "교육·행사운영지원",
-          "summary": "Team-Mate와 취업캠프 외에도 출결확인서·참여확인서 발급과 K-뉴딜 사업 설명회, 정책 간담회, 10대 그룹 간담회 운영을 지원했습니다.",
+          "summary": "Team-Mate와 취업캠프 외에도 출결확인서와 참여확인서 발급을 맡았고, K-뉴딜 사업 설명회와 정책 간담회, 10대 그룹 간담회 운영을 지원했습니다.",
           "role": "출결서류 발급 기준을 정리하고 발급을 자동화했습니다. K-뉴딜 사업 설명회 5회와 정책 간담회, 10대 그룹 간담회의 현장 운영도 지원했습니다.",
           "sections": [
             {
@@ -376,26 +368,39 @@ window.PORTFOLIO_CONTENT = {
             {
               "title": "정책 간담회 운영지원",
               "items": [
-                "11월 24일 대한상공회의소에서 열린 전국상공회의소–고용노동부 정책 간담회의 행사 준비를 도왔습니다.",
                 "명패와 명찰, 자료 같은 행사 물품을 준비하고, 시작 전 참석자 도착 여부를 확인해 전달했습니다."
               ],
-              "link": {
-                "label": "고용노동부 보도자료 (2026.11.24)",
-                "title": "고용노동부와 전국 상공회의소, 일자리 창출과 청년 일할 기회 확대를 위해 힘 모으기로!",
-                "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20297"
-              }
+              "date": "2026.11.24",
+              "place": "대한상공회의소",
+              "event": "전국상공회의소–고용노동부 정책 간담회",
+              "links": [
+                {
+                  "label": "고용노동부 보도자료",
+                  "title": "고용노동부와 전국 상공회의소, 일자리 창출과 청년 일할 기회 확대를 위해 힘 모으기로!",
+                  "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20297"
+                }
+              ]
             },
             {
               "title": "K-뉴딜 아카데미 10대 그룹 간담회 운영지원",
               "items": [
-                "2026년 12월 4일 웨스틴조선 서울에서 열린 간담회에서 고용노동부·산업통상부와 10대 그룹 관계자들이 사업 첫해 운영 성과와 2027년 운영 방향을 논의했습니다.",
                 "행사 전에는 참석자 명단을 바탕으로 접이식 명패를 제작하고 행사장 세팅을 도왔습니다. 당일에는 명단을 확인하며 참석자 접수와 안내를 지원했습니다."
               ],
-              "link": {
-                "label": "뉴스핌 기사 (2026.12.04)",
-                "title": "고용노동부·산업통상부, K-뉴딜 아카데미 10대 그룹 간담회",
-                "url": "https://www.newspim.com/news/view/20261204000520"
-              }
+              "date": "2026.12.04",
+              "place": "웨스틴조선 서울",
+              "event": "K-뉴딜 아카데미 10대 그룹 간담회",
+              "links": [
+                {
+                  "label": "고용노동부 보도자료",
+                  "title": "정부와 10대 그룹, 청년의 더 큰 내일을 위해 힘 모은다",
+                  "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20357"
+                },
+                {
+                  "label": "뉴스핌 기사",
+                  "title": "고용노동부-산업통상부, K-뉴딜 아카데미 10대 그룹 간담회",
+                  "url": "https://www.newspim.com/news/view/20261204000520"
+                }
+              ]
             },
             {
               "title": "그 밖의 업무",
@@ -411,8 +416,7 @@ window.PORTFOLIO_CONTENT = {
             "k-newdeal-briefing-audience-v2.webp",
             "events-policy-meeting-support-v2.webp",
             "k-newdeal-ten-group-room-setup-20261204-v1.webp",
-            "k-newdeal-ten-group-banner-20261204-v1.webp",
-            "k-newdeal-ten-group-preparation-guide-20261204-v1.webp"
+            "k-newdeal-ten-group-banner-20261204-v1.webp"
           ],
           "outcomes": [
             "출결확인서·참여확인서 발급 매뉴얼(지금도 실무에서 사용)",
@@ -420,7 +424,8 @@ window.PORTFOLIO_CONTENT = {
             "사업 설명회 5회 운영지원(회당 약 40~70명)",
             "고용노동부 정책 간담회 행사 준비",
             "K-뉴딜 아카데미 10대 그룹 간담회 명패 제작 및 현장 운영지원"
-          ]
+          ],
+          "eventsTitle": "간담회 운영지원"
         }
       ],
       "detailSummary": "KDT·K-뉴딜 참여청년의 취업을 교육 이후에도 돕는 사업에서 Team-Mate 4기와 취업캠프를 맡았습니다. 원팀데이와 4기 수료식을 준비해 수료식 사회까지 봤고, 교육·행사운영지원에서는 출결서류 발급을 자동화하고 설명회와 정책 간담회 운영을 도왔습니다.",

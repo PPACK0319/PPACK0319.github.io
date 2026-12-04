@@ -10,7 +10,7 @@
   // Phrases that read as one unit (세 차례, 59만 7,700원, 6개 학교, 신한 20+ 뛰어요) get no-break spaces
   // so a line never ends on the number or modifier alone.
   // A short word joined by '·' (PM·기획, 서울대·건국대·고려대) stays on one line with the word after it.
-  const joinDots = (word) => word.split('·').reduce((out, part, index, parts) => index === 0 ? part : out + (parts[index - 1].replace(/^[(‘"]+/, '').length <= 4 ? '·\u2060' : '·') + part, '');
+  const joinDots = (word) => word.split('·').reduce((out, part, index, parts) => index === 0 ? part : out + (parts[index - 1].replace(/^[(‘"]+/, '').length <= 4 ? '\u2060·\u2060' : '·') + part, '');
   const glue = (text) => String(text ?? '')
     .replace(/(^|[\s(‘])(한|두|세|네|다섯|약|총|각) (?=\S)/g, '$1$2\u00a0')
     .replace(/(\d[\d,.]*만) (?=\d)/g, '$1\u00a0')
@@ -28,7 +28,7 @@
     // Short closing nouns stay with the word before them, so a line never ends on them alone.
     .replace(/ (?=(?:공모전|경진대회|조회수)(?:$|[\s.,)]))/g, '\u00a0')
     .replace(/([A-Za-z0-9])-(?=[A-Za-z0-9가-힣])/g, '$1-\u2060')
-    .replace(/교육·행사운영지원/g, '교육·\u2060행사운영지원')
+    .replace(/교육·행사운영지원/g, '교육·행사\u200b운영지원')
     .replace(/20\+ 뛰어요/g, '20+\u00a0뛰어요')
     .replace(/[^\s]+/g, (word) => word.length > 1 && word.includes('·') ? joinDots(word) : word);
   const rich = (text, figures = activeFigures, seen = activeSeen) => {
@@ -76,6 +76,14 @@
     return values.length ? `<dl class="case-facts ${extraClass}">${values.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${label === '수상' ? `<strong class="award">${escape(glue(value))}</strong>` : escape(glue(value))}</dd></div>`).join('')}</dl>` : '';
   }
 
+  // One event in a timeline: date and place, the event's name, what was done, and press links as small chips.
+  const safeLinks = (part) => [...(part.links ?? []), ...(part.link ? [part.link] : [])].filter((link) => /^https:\/\/[^\s"'<>]+$/.test(link?.url ?? ''));
+  const eventEntry = (part) => {
+    const links = safeLinks(part);
+    const chips = links.length ? `<div class="case-event-links">${links.map((link) => `<a class="case-chip" href="${escape(link.url)}" target="_blank" rel="noopener noreferrer" title="${escape(link.title ?? link.label)}">${escape(glue(link.label))}<span aria-hidden="true">↗</span></a>`).join('')}</div>` : '';
+    return `<li class="case-event"><p class="case-event-meta"><time>${escape(part.date)}</time>${part.place ? `<span>${escape(glue(part.place))}</span>` : ''}</p><h5>${escape(glue(part.event ?? part.title))}</h5>${list(part.items)}${chips}</li>`;
+  };
+
   function groupContent(item, group, multiple) {
     activeFigures = item.keyFigures ?? [];
     const images = (item.images ?? []).filter((img) => safeAsset(img.src));
@@ -86,7 +94,15 @@
     const projectFacts = facts([['시기',group.period],['수상',group.award]],'case-project-facts');
     const intro = `<div class="case-group-intro">${multiple ? `<h3>${escape(glue(group.label))}</h3>` : ''}${projectFacts}${overview(group,role)}</div>`;
     const context = group.summary ? `<section class="case-context"><h4>활동 배경</h4><p>${rich(group.summary)}</p></section>` : '';
-    const process = (group.sections ?? []).filter((part) => part.items?.length || part.subsections?.some(sub=>sub.items?.length)).map((part,index) => {
+    // Sections that carry a date are events; consecutive ones become one timeline under a single heading.
+    const parts = (group.sections ?? []).filter((part) => part.items?.length || part.subsections?.some(sub=>sub.items?.length));
+    const blocks = parts.reduce((out, part) => {
+      if (part.date && out.at(-1)?.events) out.at(-1).events.push(part);
+      else out.push(part.date ? {events:[part]} : part);
+      return out;
+    }, []);
+    const process = blocks.map((part,index) => {
+      if (part.events) return `<section class="case-step case-events-step"><div class="case-step-heading"><h4>${escape(group.eventsTitle ?? '행사 운영지원')}</h4></div><div class="case-step-content"><ol class="case-events">${part.events.map(eventEntry).join('')}</ol></div></section>`;
       const contents = (part.subsections?.length ? part.subsections.map((sub) => `<section class="case-work-subsection"><h5>${escape(sub.title)}</h5>${list(sub.items)}</section>`).join('') : list(part.items)) + sourceLink(part.link);
       return part.subsections?.length ? `<details class="case-work"${index===0 ? ' open' : ''}><summary><h4>${escape(part.title)}</h4><span class="case-work-toggle" aria-hidden="true">＋</span></summary><div class="case-step-content">${contents}</div></details>` : `<section class="case-step"><div class="case-step-heading"><h4>${escape(part.title)}</h4></div><div class="case-step-content">${contents}</div></section>`;
     }).join('');

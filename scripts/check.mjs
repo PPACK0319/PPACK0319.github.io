@@ -66,15 +66,19 @@ async function checkPageAssets(page, directory) {
 }
 await checkPageAssets(html,dist);
 const byId = new Map(data.experiences.map((item) => [item.id,item]));
+const paths = JSON.parse(await readFile(join(root,'scripts','variant-paths.json'),'utf8'));
 for (const slug of ['hrd','sales']) {
+  const path = paths[slug];
+  check(/^[a-z0-9]{8,}$/.test(path ?? ''),`Missing page folder: ${slug}`);
+  check(!html.includes(path) && !code.includes(path),`Page folder is named in a served file: ${slug}`);
   const variant = data.variants[slug];
-  const directory = join(dist,slug);
+  const directory = join(dist,path);
   const page = await readFile(join(directory,'index.html'),'utf8');
   const competencyIds = variant.competencies.map((entry) => entry.id);
   check(competencyIds.length === 4 && new Set(competencyIds).size === 4,`Invalid competency list: ${slug}`);
-  check(variant.cards.length > 0 && new Set(variant.cards.map((card) => card.experience)).size === variant.cards.length,`Invalid experience cards: ${slug}`);
-  check(page.includes(`data-portfolio-variant="${slug}"`) && page.includes(`data-portfolio-link="${slug}" aria-current="page"`),`Wrong page variant: ${slug}`);
-  check(page.includes(`https://ppack0319.github.io/${slug}/`) && !page.includes('<base '),`Wrong page URL: ${slug}`);
+  check(variant.cards.length > 0 && new Set(variant.cards.map((card) => `${card.experience}#${card.tab ?? ''}`)).size === variant.cards.length,`Invalid experience cards: ${slug}`);
+  check(page.includes(`data-portfolio-variant="${slug}"`),`Wrong page variant: ${slug}`);
+  check(page.includes(`https://ppack0319.github.io/${path}/`) && !page.includes('<base '),`Wrong page URL: ${slug}`);
   check(page.includes('<meta name="robots" content="noindex, nofollow">'),`Missing robots policy: ${slug}`);
   const anchors = [...page.matchAll(/href="#competency-([^"]+)"/g)].map((match) => match[1]);
   check(JSON.stringify(anchors) === JSON.stringify(competencyIds),`Hero competency links are out of order: ${slug}`);

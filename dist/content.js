@@ -134,7 +134,7 @@ window.PORTFOLIO_CONTENT = {
         {
           "title": "교육·행사운영지원",
           "items": [
-            "K-뉴딜 사업이 새로 시작됐을 때 출결확인서·출석부 양식과 발급 기준이 정리돼 있지 않아, 기존 KDT 매뉴얼을 참고해 정리한 뒤 기업 관계자에게 전달했습니다. 이 매뉴얼은 지금도 실무에서 쓰이고 있습니다.",
+            "K-뉴딜 사업이 새로 시작됐을 때 출결확인서와 출석부 양식과 발급 기준이 정리돼 있지 않아, 기존 KDT 매뉴얼을 참고해 정리한 뒤 기업 관계자에게 전달했습니다. 이 매뉴얼은 지금도 실무에서 쓰이고 있습니다.",
             "신청 메일 수집부터 PDF 발급까지는 AI로 자동화하고, 발송 전에는 한 건씩 직접 확인했습니다. 여러 건 처리 시간이 제 체감으로 30분에서 5분 정도로 줄었습니다(따로 잰 수치는 아닙니다).",
             "그 밖에 참여확인서 발급, 교육행정 자료 통합·검산, 교육 정책 클리핑, 대학 홍보 리포트, 인수인계서 개정 초안 작업도 했습니다.",
             "교육기관 대상 설명회와 일경험 ESG형 설명회, 사업에 관심 있는 신규 기업·10대 그룹·금융권 대상 설명회 등 총 5회(회당 약 40~70명)에서 참석자 명단 정리와 접수·현장 세팅·안내를 지원했습니다.",
@@ -251,16 +251,16 @@ window.PORTFOLIO_CONTENT = {
         },
         {
           "src": "./assets/media/k-newdeal-ten-group-room-setup-20261204-v1.webp",
-          "width": 1920,
-          "height": 1053,
+          "width": 1600,
+          "height": 878,
           "alt": "K-뉴딜 아카데미 10대 그룹 간담회 화면과 U자형 테이블을 준비한 행사장",
           "caption": "10대 그룹 간담회 행사장 세팅",
           "kind": "photo"
         },
         {
           "src": "./assets/media/k-newdeal-ten-group-banner-20261204-v1.webp",
-          "width": 1920,
-          "height": 1440,
+          "width": 1600,
+          "height": 1200,
           "alt": "K-뉴딜 아카데미 10대 그룹 간담회 행사명과 일자가 적힌 배너",
           "caption": "10대 그룹 간담회 배너",
           "kind": "photo"
@@ -354,7 +354,7 @@ window.PORTFOLIO_CONTENT = {
             {
               "title": "출결확인서·참여확인서 발급 자동화",
               "items": [
-                "K-뉴딜 사업에는 출결확인서·출석부 양식과 발급 기준이 없었습니다. 그래서 기존 KDT 매뉴얼을 참고해 기준을 정리하고 기업 관계자에게 전달했습니다. 이 매뉴얼은 지금도 실무에서 쓰이고 있습니다.",
+                "K-뉴딜 사업에는 출결확인서와 출석부 양식과 발급 기준이 없었습니다. 그래서 기존 KDT 매뉴얼을 참고해 기준을 정리하고 기업 관계자에게 전달했습니다. 이 매뉴얼은 지금도 실무에서 쓰이고 있습니다.",
                 "확인서 발급은 매번 같은 순서를 반복하는 일이었습니다. 그래서 신청 메일 수집부터 출결 대조, PDF 발급까지 AI로 자동화했고, 발송 전에는 오류 가능성을 한 번 더 확인했습니다. 그 결과 여러 건을 처리하는 시간이 체감상 30분에서 5분 정도로 줄어 담당자의 업무 부담을 덜었습니다."
               ]
             },
@@ -428,7 +428,7 @@ window.PORTFOLIO_CONTENT = {
           "eventsTitle": "간담회 운영지원"
         }
       ],
-      "detailSummary": "KDT·K-뉴딜 참여청년의 취업을 교육 이후에도 돕는 사업에서 Team-Mate 4기와 취업캠프를 맡았습니다. 원팀데이와 4기 수료식을 준비해 수료식 사회까지 봤고, 교육·행사운영지원에서는 출결서류 발급을 자동화하고 설명회와 정책 간담회 운영을 도왔습니다.",
+      "detailSummary": "KDT·K-뉴딜 참여청년의 취업을 교육 이후에도 돕는 사업에서 Team-Mate 4기와 취업캠프를 맡았습니다. 원팀데이와 4기 수료식을 준비해 수료식 사회까지 봤고, 교육·행사운영지원에서는 출결서류 발급을 자동화하고 설명회와 간담회 운영을 도왔습니다.",
       "keyFigures": [
         "5개 팀 모두 완주",
         "33명",
@@ -480,16 +480,16 @@ window.PORTFOLIO_CONTENT = {
         },
         {
           "src": "./assets/media/koica-education-field-collage-v13.webp",
-          "width": 2000,
-          "height": 2252,
+          "width": 1421,
+          "height": 1600,
           "alt": "ICT실 소개, 현지 교사 ICT 실습교육, 학교 관계자 협력 장면을 묶은 사진",
           "caption": "ICT실 실습교육과 학교 협력",
           "kind": "photo"
         },
         {
           "src": "./assets/media/koica-local-exchange-collage-v13.webp",
-          "width": 2000,
-          "height": 1503,
+          "width": 1600,
+          "height": 1202,
           "alt": "ICT실 기증식, 교육 관계자 교류, 현지 학교의 마지막 인사를 묶은 사진",
           "caption": "ICT실 기증식과 현지 교류",
           "kind": "photo"
@@ -1295,16 +1295,16 @@ window.PORTFOLIO_CONTENT = {
         },
         {
           "src": "./assets/media/fcmz-match-and-club-collage-v13.webp",
-          "width": 2000,
-          "height": 2041,
+          "width": 1568,
+          "height": 1600,
           "alt": "FC 엠제트의 지오컵 경기 장면과 유니폼 단체사진, 주간 축구 활동을 묶은 사진",
           "caption": "경기와 모임 활동(당시 명칭 FC MZ)",
           "kind": "photo"
         },
         {
           "src": "./assets/media/fcmz-club-records-collage-v13.webp",
-          "width": 2000,
-          "height": 1500,
+          "width": 1600,
+          "height": 1200,
           "alt": "주간과 야간 축구장에서 함께 찍은 FC 엠제트 구성원들의 활동사진 네 장",
           "caption": "주간과 야간 모임 활동",
           "kind": "photo"
@@ -1616,7 +1616,7 @@ window.PORTFOLIO_CONTENT = {
         }
       ],
       "outcomes": [
-        "출결확인서·출석부 양식과 발급 매뉴얼(현재 실무 사용 중)",
+        "출결확인서와 출석부 양식과 발급 매뉴얼(현재 실무 사용 중)",
         "신청 수집부터 PDF 발급까지 자동화, 발송 전 직접 확인",
         "여러 건 처리 약 30분 → 약 5분(체감)"
       ],
@@ -1984,7 +1984,7 @@ window.PORTFOLIO_CONTENT = {
       "outcomes": [
         "빨대 위치 안내판 설치 건의",
         "퇴장 동선 주변 홍보물 배치 아이디어 제안",
-        "이후 같은 질문이 줄고 제품을 먼저 찾는 손님이 보였습니다"
+        "이후 같은 질문 감소와 제품을 먼저 찾는 손님 확인(현장에서 직접 본 변화)"
       ],
       "tags": [
         "고객 응대",
@@ -1996,8 +1996,32 @@ window.PORTFOLIO_CONTENT = {
       "artTitle": "같은 질문이\n반복되는 이유",
       "artCaption": "롯데컬쳐웍스 · 롯데시네마 드리미",
       "background": "바쁜 시간대마다 빨대가 어디 있느냐는 질문이 계속 들어왔고, 신제품 안내는 손님이 지나가는 길과 잘 맞지 않았습니다.",
-      "images": [],
-      "note": "따로 수치를 잰 것은 아니고, 현장에서 직접 본 변화입니다.",
+      "images": [
+        {
+          "src": "./assets/media/lotte-dreamy-theater-v1.webp",
+          "width": 1058,
+          "height": 1411,
+          "alt": "롯데시네마 이병헌관 안내판 앞에서 드리미 근무복을 입고 손하트를 하는 박중훈",
+          "caption": "상영관 앞 근무",
+          "kind": "photo"
+        },
+        {
+          "src": "./assets/media/lotte-dreamy-concession-v1.webp",
+          "width": 1062,
+          "height": 1415,
+          "alt": "롯데시네마 매점 팝콘 기계 앞에서 앞치마를 두르고 근무하는 박중훈",
+          "caption": "매점 근무",
+          "kind": "photo"
+        },
+        {
+          "src": "./assets/media/lotte-dreamy-uniform-v1.webp",
+          "width": 1058,
+          "height": 1010,
+          "alt": "롯데시네마 드리미 모자와 근무복, 이름 명찰과 사원증. 아래에 있던 안내 문서는 잘라 내고 가렸습니다.",
+          "caption": "드리미 근무복과 명찰",
+          "kind": "photo"
+        }
+      ],
       "detailSections": [
         {
           "title": "같은 질문이 반복됐습니다",
@@ -2009,7 +2033,7 @@ window.PORTFOLIO_CONTENT = {
         {
           "title": "안내가 닿는 위치를 고민했습니다",
           "items": [
-            "신제품 집으로 팝콘의 안내를, 영화를 보고 나가는 손님의 동선 쪽에 두면 어떨까 생각했습니다.",
+            "신제품 ‘집으로 팝콘’ 안내를 영화를 보고 나가는 손님의 동선 쪽에 두면 어떨까 생각했습니다.",
             "퇴장 동선 주변에 홍보물을 두자는 아이디어를 내고, 이후 손님들의 질문과 반응을 지켜봤습니다."
           ]
         }
@@ -2022,7 +2046,7 @@ window.PORTFOLIO_CONTENT = {
         {
           "id": "lotte",
           "label": "고객 안내 개선 제안",
-          "summary": "영화관에서 1년 넘게 고객을 응대했습니다. 바쁜 시간대마다 빨대가 어디 있느냐는 질문이 계속 들어왔고, 신제품 안내는 손님이 지나가는 길과 잘 맞지 않았습니다.",
+          "summary": "바쁜 시간대마다 빨대가 어디 있느냐는 질문이 계속 들어왔고, 신제품 안내는 손님이 지나가는 길과 잘 맞지 않았습니다.",
           "role": "롯데시네마 드리미로 고객 응대와 현장 업무를 맡았습니다.",
           "sections": [
             {
@@ -2035,16 +2059,19 @@ window.PORTFOLIO_CONTENT = {
             {
               "title": "홍보물 배치 제안",
               "items": [
-                "신제품 집으로 팝콘의 안내를, 영화를 보고 나가는 손님의 동선 쪽에 두면 어떨까 생각했습니다.",
+                "신제품 ‘집으로 팝콘’ 안내를 영화를 보고 나가는 손님의 동선 쪽에 두면 어떨까 생각했습니다.",
                 "퇴장 동선 주변에 홍보물을 두자는 아이디어를 내고, 이후 손님들의 질문과 반응을 지켜봤습니다."
               ]
             }
           ],
-          "imageFiles": [],
-          "outcomes": [
-            "이후 같은 질문이 줄고 제품을 먼저 찾는 손님이 보였습니다"
+          "imageFiles": [
+            "lotte-dreamy-theater-v1.webp",
+            "lotte-dreamy-concession-v1.webp",
+            "lotte-dreamy-uniform-v1.webp"
           ],
-          "note": "따로 수치를 잰 것은 아니고, 현장에서 직접 본 변화입니다."
+          "outcomes": [
+            "이후 같은 질문 감소와 제품을 먼저 찾는 손님 확인(현장에서 직접 본 변화)"
+          ]
         }
       ]
     },
@@ -2511,7 +2538,7 @@ window.PORTFOLIO_CONTENT = {
     {
       "period": "2026.07–2026.12",
       "title": "대한상공회의소 인력개발사업단",
-      "role": "현장실습 인턴으로 Team-Mate 4기 운영과 수료식 사회, 원팀데이와 취업캠프 기획, 출결확인서 발급 자동화",
+      "role": "현장실습 인턴으로 Team-Mate 4기 운영(원팀데이, 수료식 사회), 취업캠프 기획, 출결확인서 발급 자동화, 설명회와 간담회 운영지원",
       "experienceId": "kcci",
       "periodNote": "현장실습"
     },
@@ -2579,6 +2606,10 @@ window.PORTFOLIO_CONTENT = {
     }
   ],
   "certifications": [
+    {
+      "name": "컴퓨터활용능력 2급",
+      "date": "2026.12.22"
+    },
     {
       "name": "정보기술자격 ITQ 한글파워포인트 A등급",
       "date": "2013.06.13",
@@ -2781,6 +2812,14 @@ window.PORTFOLIO_CONTENT = {
         {
           "experience": "kcci",
           "competency": "education",
+          "tab": 0,
+          "imageFile": "team-mate-oneteam-group-v10.webp",
+          "title": "Team-Mate 4기 운영",
+          "summary": "Team-Mate 4기를 운영해 19명, 5개 팀이 모두 완주했습니다. 그 안에서 원팀데이 교류 행사와 4기 수료식을 준비하고, 수료식 사회를 맡았습니다."
+        },
+        {
+          "experience": "kcci",
+          "competency": "education",
           "title": "취업캠프 기획·운영",
           "period": "2026.07–2026.11",
           "summary": "취업캠프 5회에서 현직자 멘토 섭외와 운영비 품의, 현장 진행, 결과보고를 맡았습니다. 총 50명이 참석했습니다.",
@@ -2814,20 +2853,11 @@ window.PORTFOLIO_CONTENT = {
         {
           "experience": "fcmz",
           "competency": "communication",
-          "summary": "창립 소모임장으로 회원을 모집하고 경기 일정을 조율했습니다. 운영진의 역할을 나누고, 출전 기준을 둘러싼 의견을 들으며 운영 방식을 조정했습니다.",
+          "summary": "창단 소모임장으로 회원을 모집하고 경기 일정을 조율했습니다. 운영진의 역할을 나누고, 출전 기준을 둘러싼 의견을 들으며 운영 방식을 조정했습니다.",
           "keyFigures": [
             "회원 모집·역할 분담",
             "의견 조율",
             "운영 기록"
-          ]
-        },
-        {
-          "experience": "k-newdeal",
-          "competency": "education",
-          "summary": "새 사업의 출결서류 양식과 발급 기준을 정리해 기업 관계자에게 안내했습니다. 반복 발급은 자동화하고, 밖으로 나가는 서류는 직접 확인했습니다.",
-          "keyFigures": [
-            "교육행정 표준화",
-            "AI 발급 자동화"
           ]
         },
         {
@@ -2845,17 +2875,17 @@ window.PORTFOLIO_CONTENT = {
         {
           "id": "education",
           "name": "교육 운영 실무",
-          "summary": "취업캠프의 연사 섭외부터 운영계획, 홍보, 품의, 현장 진행과 결과보고까지 맡았습니다. 교육행정에서는 출결서류 기준을 정리하고 발급을 자동화했습니다.",
+          "summary": "Team-Mate 4기를 운영하고, 취업캠프는 연사 섭외부터 현장 진행과 결과보고까지 맡았습니다. 교육행정에서는 출결서류 기준을 정리하고 발급을 자동화했습니다.",
           "stats": [
+            {
+              "value": 19,
+              "suffix": "명",
+              "label": "Team-Mate 4기 운영, 5개 팀 모두 완주"
+            },
             {
               "value": 5,
               "suffix": "회",
-              "label": "취업캠프 운영(2026년 7~11월)"
-            },
-            {
-              "value": 50,
-              "suffix": "명",
-              "label": "취업캠프 참석"
+              "label": "취업캠프 운영(2026년 7~11월, 50명 참석)"
             },
             {
               "value": 9,
@@ -2865,13 +2895,14 @@ window.PORTFOLIO_CONTENT = {
           ],
           "links": [
             {
+              "label": "Team-Mate 4기 운영",
+              "experience": "kcci",
+              "tab": 0
+            },
+            {
               "label": "취업캠프",
               "experience": "kcci",
               "tab": 1
-            },
-            {
-              "label": "출결서류 표준화·자동화",
-              "experience": "k-newdeal"
             },
             {
               "label": "교육·행사운영지원",
@@ -2969,21 +3000,19 @@ window.PORTFOLIO_CONTENT = {
         {
           "id": "communication",
           "name": "커뮤니케이션",
-          "summary": "FC 엠제트에서는 구성원의 의견을 듣고 운영진의 역할을 나눴습니다. Team-Mate에서는 멘토·멘티의 교류 행사를 기획하고 수료식 사회를 맡아 참여자들과 소통했습니다.",
+          "summary": "FC 엠제트에서는 구성원의 의견을 듣고 운영진의 역할을 나눴습니다. 신한은행 대학생 홍보대사로 매달 콘텐츠 기획안과 발표 원고를 썼고, Team-Mate 4기 수료식에서는 사회를 맡았습니다.",
           "stats": [
-            {
-              "value": 19,
-              "suffix": "명",
-              "label": "Team-Mate 4기 참여, 5개 팀 모두 완주"
-            },
-            {
-              "value": 33,
-              "suffix": "명",
-              "label": "원팀데이 참석(1~4기 멘토·멘티)"
-            },
             {
               "text": "창단 소모임장",
               "label": "FC 엠제트 회원 모집과 의견 조율"
+            },
+            {
+              "text": "최종 우수팀",
+              "label": "신한은행 대학생 홍보대사 44기"
+            },
+            {
+              "text": "수료식 사회",
+              "label": "Team-Mate 4기"
             }
           ],
           "links": [
@@ -2992,14 +3021,14 @@ window.PORTFOLIO_CONTENT = {
               "experience": "fcmz"
             },
             {
-              "label": "Team-Mate 4기",
-              "experience": "kcci",
-              "tab": 0
-            },
-            {
               "label": "신한은행 대학생 홍보대사",
               "experience": "shinhan",
               "tab": 1
+            },
+            {
+              "label": "Team-Mate 4기 수료식",
+              "experience": "kcci",
+              "tab": 0
             }
           ],
           "image": {
@@ -3036,6 +3065,26 @@ window.PORTFOLIO_CONTENT = {
           "tab": 0
         },
         {
+          "experience": "veterans",
+          "competency": "analysis",
+          "summary": "보훈 의료시설의 접근성과 지역별 수요를 함께 살피는 분석을 기획했습니다. AI를 활용해 데이터를 전처리하고, 지역별 차이를 GIS 지도로 보여 주며 우선 검토 지역을 제안했습니다.",
+          "keyFigures": [
+            "지역 수요·접근성 분석",
+            "Python·GIS",
+            "국가보훈부 장관상"
+          ]
+        },
+        {
+          "experience": "lotte",
+          "competency": "analysis",
+          "summary": "고객이 반복해서 묻는 질문과 이동 동선을 살폈습니다. 빨대 위치 안내판과 퇴장 동선 주변 홍보물 배치를 제안하고, 이후 질문과 반응을 지켜봤습니다.",
+          "keyFigures": [
+            "고객 응대",
+            "안내·홍보물 배치 제안"
+          ],
+          "imageFile": "lotte-dreamy-concession-v1.webp"
+        },
+        {
           "experience": "kcci",
           "competency": "execution",
           "title": "사업 설명회·간담회 운영지원",
@@ -3058,32 +3107,12 @@ window.PORTFOLIO_CONTENT = {
           ]
         },
         {
-          "experience": "hifive",
-          "competency": "execution",
-          "summary": "하이트진로 서포터즈로 참여형 브랜드 홍보 팀 기획에 참여했습니다. 제품 퀴즈와 굿즈, 사진 프레임과 SNS 공유를 엮어 소비자가 직접 참여하는 방식을 고민했습니다.",
-          "keyFigures": [
-            "참여형 브랜드 홍보",
-            "팀 기획안"
-          ]
-        },
-        {
-          "experience": "veterans",
-          "competency": "analysis",
-          "summary": "보훈 의료시설의 접근성과 지역별 수요를 함께 살피는 분석을 기획했습니다. AI를 활용해 데이터를 전처리하고, 지역별 차이를 GIS 지도로 보여 주며 우선 검토 지역을 제안했습니다.",
-          "keyFigures": [
-            "지역 수요·접근성 분석",
-            "Python·GIS",
-            "국가보훈부 장관상"
-          ]
-        },
-        {
-          "experience": "lotte",
-          "competency": "analysis",
-          "summary": "고객이 반복해서 묻는 질문과 이동 동선을 살폈습니다. 빨대 위치 안내판과 퇴장 동선 주변 홍보물 배치를 제안하고, 이후 질문과 반응을 지켜봤습니다.",
-          "keyFigures": [
-            "고객 응대",
-            "안내·홍보물 배치 제안"
-          ]
+          "experience": "kcci",
+          "competency": "relationship",
+          "tab": 0,
+          "imageFile": "team-mate-oneteam-group-v10.webp",
+          "title": "Team-Mate 4기 운영",
+          "summary": "Team-Mate 4기를 운영해 19명, 5개 팀이 모두 완주했습니다. 그 안에서 원팀데이 교류 행사와 4기 수료식을 준비하고, 수료식 사회를 맡았습니다."
         }
       ],
       "competencies": [
@@ -3161,7 +3190,7 @@ window.PORTFOLIO_CONTENT = {
         {
           "id": "execution",
           "name": "현장 실행",
-          "summary": "사업 설명회와 간담회에서 명단, 현장 세팅, 접수와 안내를 맡았습니다. HIFIVE에서는 소비자 참여형 브랜드 홍보안을 팀과 함께 기획했습니다.",
+          "summary": "사업 설명회와 간담회에서 명단, 현장 세팅, 접수와 안내를 맡았습니다.",
           "stats": [
             {
               "value": 5,
@@ -3183,10 +3212,6 @@ window.PORTFOLIO_CONTENT = {
               "label": "설명회·간담회 운영지원",
               "experience": "kcci",
               "tab": 2
-            },
-            {
-              "label": "HIFIVE 브랜드 홍보 기획",
-              "experience": "hifive"
             }
           ],
           "image": {
@@ -3200,7 +3225,7 @@ window.PORTFOLIO_CONTENT = {
         {
           "id": "relationship",
           "name": "관계 구축",
-          "summary": "FC 엠제트에서 회원과 경기 상대팀을 모으고 일정을 맞췄습니다. Team-Mate에서는 서로 다른 기수의 멘토·멘티가 만나는 교류 행사를 기획하고 수료식 사회를 맡았습니다.",
+          "summary": "FC 엠제트에서 회원과 경기 상대팀을 모으고 일정을 맞췄습니다. Team-Mate 4기를 운영하며 원팀데이 교류 행사를 준비하고, 수료식 사회를 맡았습니다.",
           "stats": [
             {
               "text": "창단 소모임장",
@@ -3209,12 +3234,11 @@ window.PORTFOLIO_CONTENT = {
             {
               "value": 19,
               "suffix": "명",
-              "label": "Team-Mate 4기 참여"
+              "label": "Team-Mate 4기 운영, 5개 팀 모두 완주"
             },
             {
-              "value": 33,
-              "suffix": "명",
-              "label": "원팀데이 참석(1~4기 멘토·멘티)"
+              "text": "수료식 사회",
+              "label": "Team-Mate 4기"
             }
           ],
           "links": [
@@ -3223,7 +3247,7 @@ window.PORTFOLIO_CONTENT = {
               "experience": "fcmz"
             },
             {
-              "label": "Team-Mate 교류 행사",
+              "label": "Team-Mate 4기 운영",
               "experience": "kcci",
               "tab": 0
             }

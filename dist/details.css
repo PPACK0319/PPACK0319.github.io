@@ -33,7 +33,7 @@
 .case-gallery-toolbar h4 { font-size: 20px; line-height: 1.5; font-weight: 800; letter-spacing: -.03em; }
 .case-gallery-controls { display: flex; align-items: center; gap: 8px; }
 .case-gallery-count { min-width: 56px; margin-right: 4px; color: var(--steel); font-size: 15px; line-height: 1.5; text-align: right; font-variant-numeric: tabular-nums; }
-.case-arrow { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ink-deep); border-radius: 50%; background: var(--canvas); color: var(--ink-deep); font-family: Pretendard, sans-serif; font-size: 20px; line-height: 1; transition: background-color .2s, color .2s; }
+.case-arrow { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ink-deep); border-radius: 50%; background: var(--canvas); color: var(--ink-deep); font-family: "PJH Sans", Pretendard, sans-serif; font-size: 20px; line-height: 1; transition: background-color .2s, color .2s; }
 .case-arrow:hover:not(:disabled) { background: var(--ink-deep); color: #fff; }
 .case-arrow:disabled { border-color: var(--hairline-soft); background: var(--canvas); color: var(--hairline); cursor: default; }
 .case-arrow[hidden] { display: none; }

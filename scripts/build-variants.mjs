@@ -6,6 +6,8 @@ const template = await readFile(new URL('index.html', dist), 'utf8');
 const context = {window: {}};
 runInNewContext(await readFile(new URL('content.js', dist), 'utf8'), context, {timeout: 1000});
 const {variants} = context.window.PORTFOLIO_CONTENT;
+// Job pages live at hard-to-guess folders listed outside dist, so the served files never name them.
+const paths = JSON.parse(await readFile(new URL('variant-paths.json', import.meta.url), 'utf8'));
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
@@ -17,6 +19,8 @@ function substitute(html, pattern, replacement) {
 
 for (const slug of ['hrd', 'sales']) {
   const variant = variants?.[slug];
+  const path = paths[slug];
+  if (!/^[a-z0-9]{8,}$/.test(path ?? '')) throw new Error(`Missing page folder: ${slug}`);
   if (!variant?.role || !variant.lead || !variant.competencies?.length) {
     throw new Error(`Missing portfolio variant: ${slug}`);
   }
@@ -31,17 +35,15 @@ for (const slug of ['hrd', 'sales']) {
     [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${lead}">`],
     [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`],
     [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${lead}">`],
-    [/<meta property="og:url" content="([^"]*)">/, `<meta property="og:url" content="https://ppack0319.github.io/${slug}/">`],
+    [/<meta property="og:url" content="([^"]*)">/, `<meta property="og:url" content="https://ppack0319.github.io/${path}/">`],
     [/<p class="hero-kicker" data-reveal>[^<]*<\/p>/, `<p class="hero-kicker" data-reveal>박중훈 · 희망 직무 ${escape(variant.role)}</p>`],
     [/<p class="hero-lead" data-reveal>[^<]*<\/p>/, `<p class="hero-lead" data-reveal>${lead}</p>`],
     [/<ol class="hero-skills" id="heroSkills"[^>]*>.*?<\/ol>/, `<ol class="hero-skills" id="heroSkills" aria-label="네 가지 역량" data-reveal>${skills}</ol>`],
-    [/href="#top" data-portfolio-link="general" aria-current="page"/, 'href="../" data-portfolio-link="general"'],
-    [new RegExp(`data-portfolio-link="${slug}"`), `data-portfolio-link="${slug}" aria-current="page"`],
   ];
   const html = substitutions.reduce((page, [pattern, replacement]) => substitute(page, pattern, replacement), template)
     .replace(/\b(src|href)="\.\//g, '$1="../');
 
-  const directory = new URL(`${slug}/`, dist);
+  const directory = new URL(`${path}/`, dist);
   await mkdir(directory, {recursive: true});
   await writeFile(new URL('index.html', directory), html);
 }

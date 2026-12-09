@@ -2805,7 +2805,7 @@ window.PORTFOLIO_CONTENT = {
           "experience": "veterans",
           "competency": "data",
           "title": "데이터 분석 공모전 3회 수상",
-          "summary": "보훈 공모전에서 기획과 AI를 활용한 Python 전처리, GIS 시각화를 맡아 팀과 국가보훈부 장관상을 받았습니다. 경남·영천 공모전에서는 발표자료를 만들었습니다.",
+          "summary": "보훈 공모전에서 기획과 AI를 활용한 Python 전처리, GIS 시각화를 맡아 팀과 국가보훈부 장관상을 받았습니다. 경남과 영천 공모전에서는 발표자료를 만들었습니다.",
           "keyFigures": [
             "국가보훈부 장관상",
             "Python 전처리"
@@ -2982,7 +2982,7 @@ window.PORTFOLIO_CONTENT = {
               "label": "원팀데이 참석(1~4기 멘토·멘티)"
             },
             {
-              "text": "창립 소모임장",
+              "text": "창단 소모임장",
               "label": "FC 엠제트 회원 모집과 의견 조율"
             }
           ],
@@ -3039,7 +3039,7 @@ window.PORTFOLIO_CONTENT = {
           "experience": "kcci",
           "competency": "execution",
           "title": "사업 설명회·간담회 운영지원",
-          "summary": "K-뉴딜 사업 설명회 5회에서 명단 정리와 현장 세팅, 접수·안내를 맡았습니다. 정책 간담회와 10대 그룹 간담회의 현장 운영도 지원했습니다.",
+          "summary": "K-뉴딜 사업 설명회 5회에서 명단 정리와 현장 세팅, 접수와 안내를 맡았습니다. 정책 간담회와 10대 그룹 간담회의 현장 운영도 지원했습니다.",
           "keyFigures": [
             "사업 설명회 5회",
             "10대 그룹 간담회"
@@ -3173,8 +3173,9 @@ window.PORTFOLIO_CONTENT = {
               "label": "사업 설명회 회당 참석"
             },
             {
-              "text": "간담회 운영지원",
-              "label": "정책 간담회·10대 그룹 간담회"
+              "value": 2,
+              "suffix": "회",
+              "label": "정책 간담회와 10대 그룹 간담회 운영지원"
             }
           ],
           "links": [
@@ -3202,9 +3203,8 @@ window.PORTFOLIO_CONTENT = {
           "summary": "FC 엠제트에서 회원과 경기 상대팀을 모으고 일정을 맞췄습니다. Team-Mate에서는 서로 다른 기수의 멘토·멘티가 만나는 교류 행사를 기획하고 수료식 사회를 맡았습니다.",
           "stats": [
             {
-              "value": 4,
-              "suffix": "명",
-              "label": "FC 엠제트 창단 당시 인원"
+              "text": "창단 소모임장",
+              "label": "FC 엠제트 회원 모집과 상대팀 섭외"
             },
             {
               "value": 19,

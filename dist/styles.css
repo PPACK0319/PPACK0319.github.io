@@ -106,6 +106,8 @@ h1, h2, h3, h4, h5 { text-wrap: balance; word-break: keep-all; }
 .portfolio-versions a { display: inline-flex; align-items: center; min-height: 28px; }
 .portfolio-versions a:is(:hover, [aria-current="page"]) { color: var(--ink-deep); text-decoration: underline; text-underline-offset: .25em; }
 .portfolio-versions [aria-current="page"] { font-weight: 750; }
+/* A job page is sent to one job's recruiters, so it does not point to the other job's page. */
+[data-portfolio-variant] .portfolio-versions { display: none; }
 
 .profile-card { display: grid; gap: 18px; padding: 16px 16px 22px; border-radius: var(--r-xl); background: var(--surface); }
 .profile-photo { overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--r-lg); background: var(--surface-2); }

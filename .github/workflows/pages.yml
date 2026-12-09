@@ -22,6 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Build role-specific pages
+        run: node scripts/build-variants.mjs
       - name: Check public files
         run: node scripts/check.mjs
       - uses: actions/configure-pages@v5

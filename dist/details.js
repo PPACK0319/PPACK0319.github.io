@@ -2,6 +2,8 @@
 (() => {
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const safeAsset = (path) => typeof path === 'string' && /^\.\/assets\/[\w\-./]+$/.test(path) ? path : '';
+  const assetRoot = document.documentElement.dataset.portfolioVariant ? '..' : '.';
+  const assetUrl = (path) => safeAsset(path) ? assetRoot + path.slice(1) : '';
   const fileName = (image) => image.src.split('/').pop();
   // Only the figures listed in an experience's keyFigures are bolded, so a few key numbers stand out.
   let activeFigures = [];
@@ -53,7 +55,7 @@
     const slides = images.map((img,index) => {
       const width = Number(img.width) || 1200;
       const height = Number(img.height) || 800;
-      return `<figure class="case-slide" style="--media-ratio:${width/height}" role="group" aria-roledescription="슬라이드" aria-label="${index+1} / ${images.length}"><button type="button" class="case-image-button" data-image-src="${escape(safeAsset(img.src))}" data-image-alt="${escape(img.alt)}" data-image-caption="${escape(img.caption ?? img.alt)}" data-gallery-key="${escape(key)}" data-gallery-index="${index}" aria-label="${escape(img.alt)} 크게 보기"><span class="case-image-stage"><img src="${escape(safeAsset(img.src))}" alt="${escape(img.alt)}" width="${width}" height="${height}" loading="${index===0 ? 'eager' : 'lazy'}" decoding="async" draggable="false"></span><span class="case-image-bottom"><span>${escape(glue(img.caption ?? img.alt))}</span><span class="case-image-expand" aria-hidden="true">크게 보기</span></span></button></figure>`;
+      return `<figure class="case-slide" style="--media-ratio:${width/height}" role="group" aria-roledescription="슬라이드" aria-label="${index+1} / ${images.length}"><button type="button" class="case-image-button" data-image-src="${escape(safeAsset(img.src))}" data-image-alt="${escape(img.alt)}" data-image-caption="${escape(img.caption ?? img.alt)}" data-gallery-key="${escape(key)}" data-gallery-index="${index}" aria-label="${escape(img.alt)} 크게 보기"><span class="case-image-stage"><img src="${escape(assetUrl(img.src))}" alt="${escape(img.alt)}" width="${width}" height="${height}" loading="${index===0 ? 'eager' : 'lazy'}" decoding="async" draggable="false"></span><span class="case-image-bottom"><span>${escape(glue(img.caption ?? img.alt))}</span><span class="case-image-expand" aria-hidden="true">크게 보기</span></span></button></figure>`;
     }).join('');
     return `<section class="case-gallery" data-carousel role="region" aria-roledescription="캐러셀" aria-label="사진과 자료"><div class="case-gallery-toolbar"><h4>사진·자료</h4><div class="case-gallery-controls"><span class="case-gallery-count" data-carousel-count aria-live="polite" ${images.length<2 ? 'hidden' : ''}>1 / ${images.length}</span><button type="button" class="case-arrow" data-carousel-prev aria-label="이전 사진" disabled ${images.length<2 ? 'hidden' : ''}>←</button><button type="button" class="case-arrow" data-carousel-next aria-label="다음 사진" ${images.length<2 ? 'hidden' : ''}>→</button></div></div><div class="case-gallery-track${images.length===1 ? ' is-single' : ''}" data-carousel-track tabindex="0" aria-label="사진 목록. 좌우 방향키로 넘길 수 있습니다.">${slides}</div></section>`;
   }
@@ -110,20 +112,22 @@
   }
 
   // Reflections (hrdFocus, group.learning) stay in content.js but are not rendered; the detail ends with photos.
-  function render(item, typeLabel) {
+  function render(item, typeLabel, requestedTab) {
     activeFigures = item.keyFigures ?? [];
     activeSeen = new Set();
     const groups = groupsFor(item);
+    const activeTab = Number.isInteger(requestedTab) && groups[requestedTab] ? requestedTab : 0;
     const collection = item.detailCollection;
     const meta = collection ? '' : facts([['기간',item.period],[item.type === 'competition' ? '대회' : '소속',item.organization],['참여',item.format],['수상',item.award]]);
     const header = `<p class="detail-eyebrow">${escape(collection ? typeLabel : item.hrdLabel ?? typeLabel)}</p><h2 id="detailTitle">${escape(glue(collection?.title ?? item.title))}</h2><p class="case-summary">${rich(collection?.summary ?? item.detailSummary ?? item.takeaway ?? item.summary)}</p>${meta}`;
     const shortLabels = {'team-mate':'Team-Mate',camp:'취업캠프',education:'교육·행사운영지원'};
-    const tabs = groups.length > 1 ? `<div class="case-tabs" role="tablist" aria-label="${escape(collection?.tabLabel ?? '담당 활동')}">${groups.map((group,index) => `<button type="button" id="case-tab-${index}" class="case-tab" data-case-tab="${index}" role="tab" aria-selected="${index === 0}" aria-controls="case-panel" tabindex="${index === 0 ? 0 : -1}">${escape(glue(group.tabLabel ?? shortLabels[group.id] ?? group.label))}</button>`).join('')}</div>` : '';
-    const body = `<div class="case-body" data-case-body>${tabs}<div id="case-panel" class="case-panel" ${groups.length > 1 ? 'role="tabpanel" aria-labelledby="case-tab-0" tabindex="0"' : ''}>${groupContent(item,groups[0],groups.length > 1)}</div></div>`;
-    return {header,body};
+    const tabs = groups.length > 1 ? `<div class="case-tabs" role="tablist" aria-label="${escape(collection?.tabLabel ?? '담당 활동')}">${groups.map((group,index) => `<button type="button" id="case-tab-${index}" class="case-tab" data-case-tab="${index}" role="tab" aria-selected="${index === activeTab}" aria-controls="case-panel" tabindex="${index === activeTab ? 0 : -1}">${escape(glue(group.tabLabel ?? shortLabels[group.id] ?? group.label))}</button>`).join('')}</div>` : '';
+    const panelAttributes = tabs ? `role="tabpanel" aria-labelledby="case-tab-${activeTab}" tabindex="0"` : '';
+    const body = `<div class="case-body" data-case-body>${tabs}<div id="case-panel" class="case-panel" ${panelAttributes}>${groupContent(item,groups[activeTab],Boolean(tabs))}</div></div>`;
+    return {header,body,activeTab};
   }
 
-  function mount(root,item) {
+  function mount(root,item,initialTab) {
     disposeCurrent();
     const controller = new AbortController();
     const options = {signal:controller.signal};
@@ -131,7 +135,7 @@
     const clearGalleries = () => { galleryDisposers.forEach((dispose) => dispose()); galleryDisposers = []; };
     const groups = groupsFor(item);
     const panel = root.querySelector('#case-panel');
-    let activeTab = 0;
+    let activeTab = initialTab;
 
     function initGallery(carousel) {
       const track = carousel.querySelector('[data-carousel-track]');
@@ -325,5 +329,5 @@
     disposeCurrent = () => { controller.abort(); clearGalleries(); };
   }
 
-  window.PortfolioDetails = {render,mount,rich,glue,clear:() => {disposeCurrent(); disposeCurrent=() => {};}};
+  window.PortfolioDetails = {render,mount,rich,glue,assetUrl,clear:() => {disposeCurrent(); disposeCurrent=() => {};}};
 })();

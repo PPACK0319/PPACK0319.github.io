@@ -102,6 +102,10 @@ h1, h2, h3, h4, h5 { text-wrap: balance; word-break: keep-all; }
 .hero-skills a:hover, .hero-skills li.is-active a { border-color: var(--ink-deep); background: var(--ink-deep); color: #fff; }
 .hero-skills li.is-active a::before, .hero-skills a:hover::before { background: var(--primary-soft); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.portfolio-versions { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 16px; color: var(--charcoal); font-size: 14.5px; }
+.portfolio-versions a { display: inline-flex; align-items: center; min-height: 28px; }
+.portfolio-versions a:is(:hover, [aria-current="page"]) { color: var(--ink-deep); text-decoration: underline; text-underline-offset: .25em; }
+.portfolio-versions [aria-current="page"] { font-weight: 750; }
 
 .profile-card { display: grid; gap: 18px; padding: 16px 16px 22px; border-radius: var(--r-xl); background: var(--surface); }
 .profile-photo { overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--r-lg); background: var(--surface-2); }
@@ -367,6 +371,8 @@ dialog[open]::backdrop { animation: backdrop-enter .2s ease-out; }
   dialog { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
   dialog:not([open]) { display: none !important; }
   .site-header, .scroll-progress, .marquee, .fab, .toast, .skip-link, .hero-actions, .hero-skills, .hero-kicker, #experiences, .about-text > p, .about-card > h2, .comp-media, .comp-links, .section-head .btn, .image-dialog, .actions-dialog { display: none !important; }
+  .portfolio-versions { display: none; }
+  [data-portfolio-variant] .hero-kicker { display: block !important; padding: 0; margin-bottom: 6px; background: none; color: #000; font-size: 9pt; }
   [data-reveal], .hero-line > span { opacity: 1 !important; transform: none !important; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 200px; min-height: 0; padding: 0 0 12px; }
   .hero-title { margin: 0 0 8px; font-size: 22pt; }

@@ -2772,5 +2772,471 @@ window.PORTFOLIO_CONTENT = {
         "height": 690
       }
     }
-  ]
+  ],
+  "variants": {
+    "hrd": {
+      "role": "인사·HRD",
+      "lead": "교육 수요를 조사하고, 연사 섭외부터 현장 운영과 결과보고까지 맡았습니다. 반복되는 교육 행정은 AI를 활용해 줄였습니다.",
+      "cards": [
+        {
+          "experience": "kcci",
+          "competency": "education",
+          "title": "취업캠프 기획·운영",
+          "period": "2026.07–2026.11",
+          "summary": "취업캠프 5회에서 현직자 멘토 섭외와 운영비 품의, 현장 진행, 결과보고를 맡았습니다. 총 50명이 참석했습니다.",
+          "keyFigures": [
+            "5회",
+            "50명",
+            "결과보고"
+          ],
+          "tab": 1,
+          "imageFile": "camp-group-2026-10-v13.webp"
+        },
+        {
+          "experience": "koica",
+          "competency": "needs",
+          "summary": "가나 교사 215명이 응답한 ICT 기초선 조사에 참여했습니다. 학교 업무에 쓸 엑셀·워드 실습교재를 공동 작성하고, 다음 기수에 넘길 과제도 정리했습니다.",
+          "keyFigures": [
+            "215명",
+            "실습교재"
+          ]
+        },
+        {
+          "experience": "veterans",
+          "competency": "data",
+          "title": "데이터 분석 공모전 3회 수상",
+          "summary": "보훈 공모전에서 기획과 AI를 활용한 Python 전처리, GIS 시각화를 맡아 팀과 국가보훈부 장관상을 받았습니다. 경남·영천 공모전에서는 발표자료를 만들었습니다.",
+          "keyFigures": [
+            "국가보훈부 장관상",
+            "Python 전처리"
+          ]
+        },
+        {
+          "experience": "fcmz",
+          "competency": "communication",
+          "summary": "창립 소모임장으로 회원을 모집하고 경기 일정을 조율했습니다. 운영진의 역할을 나누고, 출전 기준을 둘러싼 의견을 들으며 운영 방식을 조정했습니다.",
+          "keyFigures": [
+            "회원 모집·역할 분담",
+            "의견 조율",
+            "운영 기록"
+          ]
+        },
+        {
+          "experience": "k-newdeal",
+          "competency": "education",
+          "summary": "새 사업의 출결서류 양식과 발급 기준을 정리해 기업 관계자에게 안내했습니다. 반복 발급은 자동화하고, 밖으로 나가는 서류는 직접 확인했습니다.",
+          "keyFigures": [
+            "교육행정 표준화",
+            "AI 발급 자동화"
+          ]
+        },
+        {
+          "experience": "shinhan",
+          "competency": "communication",
+          "title": "신한은행 대학생 홍보대사 활동",
+          "summary": "팀 S:oar에서 매달 콘텐츠 기획안과 발표 원고를 쓰고 촬영 일정과 준비물을 조율했습니다. 활동을 마친 뒤 44기 최종 우수팀에 선정됐습니다.",
+          "keyFigures": [
+            "44기 최종 우수팀"
+          ],
+          "tab": 1
+        }
+      ],
+      "competencies": [
+        {
+          "id": "education",
+          "name": "교육 운영 실무",
+          "summary": "취업캠프의 연사 섭외부터 운영계획, 홍보, 품의, 현장 진행과 결과보고까지 맡았습니다. 교육행정에서는 출결서류 기준을 정리하고 발급을 자동화했습니다.",
+          "stats": [
+            {
+              "value": 5,
+              "suffix": "회",
+              "label": "취업캠프 운영(2026년 7~11월)"
+            },
+            {
+              "value": 50,
+              "suffix": "명",
+              "label": "취업캠프 참석"
+            },
+            {
+              "value": 9,
+              "suffix": "명",
+              "label": "섭외한 현직자 멘토"
+            }
+          ],
+          "links": [
+            {
+              "label": "취업캠프",
+              "experience": "kcci",
+              "tab": 1
+            },
+            {
+              "label": "출결서류 표준화·자동화",
+              "experience": "k-newdeal"
+            },
+            {
+              "label": "교육·행사운영지원",
+              "experience": "kcci",
+              "tab": 2
+            }
+          ],
+          "image": {
+            "src": "./assets/media/camp-group-2026-10-v13.webp",
+            "alt": "10월 클라우드·SAP 대한상공회의소 취업캠프 화면 앞에 함께 모인 참가자 단체사진",
+            "position": "center 48%",
+            "width": 1400,
+            "height": 1050
+          }
+        },
+        {
+          "id": "needs",
+          "name": "교육 요구 분석과 개선",
+          "summary": "가나 교사들의 ICT 사용 환경과 교육 수요를 조사했습니다. 실제 학교 업무를 따라 만드는 실습교재를 함께 쓰고, 파일럿 피드백과 후속 과제를 보고서에 남겼습니다.",
+          "stats": [
+            {
+              "value": 215,
+              "suffix": "명",
+              "label": "팀 기초선 조사 응답(대상 314명)"
+            },
+            {
+              "value": 3,
+              "suffix": "편",
+              "label": "팀이 완성한 실습교재"
+            },
+            {
+              "value": 21,
+              "suffix": "명",
+              "label": "팀 파일럿 수업 1회 참여"
+            }
+          ],
+          "links": [
+            {
+              "label": "KOICA 기초선 조사와 교육 준비",
+              "experience": "koica"
+            }
+          ],
+          "image": {
+            "src": "./assets/media/koica-performance-sharing-group-v8.webp",
+            "alt": "성과보고회 화면과 KOICA 배너 앞에서 수료증을 들고 모인 가나 프로젝트 봉사단 구성원들",
+            "position": "center 30%",
+            "width": 857,
+            "height": 690
+          }
+        },
+        {
+          "id": "data",
+          "name": "데이터 활용",
+          "summary": "보훈 공모전에서는 과제를 기획하고 AI의 도움을 받아 Python으로 데이터를 정리해 지도에 시각화했습니다. 다른 공모전에서는 분석 결과가 읽히도록 발표자료와 설명 흐름을 만들었습니다.",
+          "stats": [
+            {
+              "value": 3,
+              "suffix": "회",
+              "label": "공공데이터 분석 공모전 수상"
+            },
+            {
+              "text": "Python",
+              "label": "AI를 활용한 데이터 전처리"
+            },
+            {
+              "text": "ArcGIS·QGIS",
+              "label": "공간데이터 지도 시각화"
+            }
+          ],
+          "links": [
+            {
+              "label": "2025 보훈",
+              "experience": "veterans",
+              "tab": 0
+            },
+            {
+              "label": "2024 경남",
+              "experience": "veterans",
+              "tab": 1
+            },
+            {
+              "label": "2024 영천",
+              "experience": "veterans",
+              "tab": 2
+            }
+          ],
+          "image": {
+            "src": "./assets/media/veterans-award-team-photo.webp",
+            "alt": "보훈 공공데이터 공모전 우수상 보드를 들고 촬영한 팀 단체사진",
+            "position": "center 40%",
+            "width": 1107,
+            "height": 1600
+          }
+        },
+        {
+          "id": "communication",
+          "name": "커뮤니케이션",
+          "summary": "FC 엠제트에서는 구성원의 의견을 듣고 운영진의 역할을 나눴습니다. Team-Mate에서는 멘토·멘티의 교류 행사를 기획하고 수료식 사회를 맡아 참여자들과 소통했습니다.",
+          "stats": [
+            {
+              "value": 19,
+              "suffix": "명",
+              "label": "Team-Mate 4기 참여, 5개 팀 모두 완주"
+            },
+            {
+              "value": 33,
+              "suffix": "명",
+              "label": "원팀데이 참석(1~4기 멘토·멘티)"
+            },
+            {
+              "text": "창립 소모임장",
+              "label": "FC 엠제트 회원 모집과 의견 조율"
+            }
+          ],
+          "links": [
+            {
+              "label": "FC 엠제트 운영",
+              "experience": "fcmz"
+            },
+            {
+              "label": "Team-Mate 4기",
+              "experience": "kcci",
+              "tab": 0
+            },
+            {
+              "label": "신한은행 대학생 홍보대사",
+              "experience": "shinhan",
+              "tab": 1
+            }
+          ],
+          "image": {
+            "src": "./assets/media/fcmz-uniform-team-v8.webp",
+            "alt": "FC MZ 로고가 선명한 검은 유니폼을 입고 축구장에 모인 동아리 구성원들의 단체사진",
+            "position": "center 45%",
+            "width": 1600,
+            "height": 1067
+          }
+        }
+      ]
+    },
+    "sales": {
+      "role": "영업·영업관리",
+      "lead": "기업에 후원을 제안하고, 고객의 입장에서 서비스를 분석했습니다. 설명회와 모임에서는 일정 조율과 현장 응대를 맡았습니다.",
+      "cards": [
+        {
+          "experience": "geocup",
+          "competency": "proposal",
+          "summary": "후원 이력이 있는 기업을 조사하고, 참가 규모와 홍보 방식을 제안서에 담아 직접 제안했습니다. 대회에 쓸 음료 3종 720병을 지원받았습니다.",
+          "keyFigures": [
+            "720병"
+          ]
+        },
+        {
+          "experience": "shinhan",
+          "competency": "analysis",
+          "title": "신한 20+ 뛰어요 인사이트 보고서",
+          "summary": "서비스를 직접 써 보고 3C·STP·4P로 고객과 경쟁 서비스를 분석했습니다. 집중 타깃과 개선안, 홍보 전략을 보고서로 구성해 공모전 최우수팀에 선정됐습니다.",
+          "keyFigures": [
+            "공모전 최우수팀",
+            "3C·STP·4P"
+          ],
+          "tab": 0
+        },
+        {
+          "experience": "kcci",
+          "competency": "execution",
+          "title": "사업 설명회·간담회 운영지원",
+          "summary": "K-뉴딜 사업 설명회 5회에서 명단 정리와 현장 세팅, 접수·안내를 맡았습니다. 정책 간담회와 10대 그룹 간담회의 현장 운영도 지원했습니다.",
+          "keyFigures": [
+            "사업 설명회 5회",
+            "10대 그룹 간담회"
+          ],
+          "tab": 2,
+          "imageFile": "k-newdeal-briefing-audience-v2.webp"
+        },
+        {
+          "experience": "fcmz",
+          "competency": "relationship",
+          "summary": "회원 모집과 경기 상대팀 섭외, 일정 조율을 맡았습니다. 운영진을 꾸려 역할을 나누고, 구성원들의 의견을 들으며 모임이 이어질 운영 기준을 만들었습니다.",
+          "keyFigures": [
+            "회원·상대팀 섭외",
+            "일정 조율",
+            "역할 분담"
+          ]
+        },
+        {
+          "experience": "hifive",
+          "competency": "execution",
+          "summary": "하이트진로 서포터즈로 참여형 브랜드 홍보 팀 기획에 참여했습니다. 제품 퀴즈와 굿즈, 사진 프레임과 SNS 공유를 엮어 소비자가 직접 참여하는 방식을 고민했습니다.",
+          "keyFigures": [
+            "참여형 브랜드 홍보",
+            "팀 기획안"
+          ]
+        },
+        {
+          "experience": "veterans",
+          "competency": "analysis",
+          "summary": "보훈 의료시설의 접근성과 지역별 수요를 함께 살피는 분석을 기획했습니다. AI를 활용해 데이터를 전처리하고, 지역별 차이를 GIS 지도로 보여 주며 우선 검토 지역을 제안했습니다.",
+          "keyFigures": [
+            "지역 수요·접근성 분석",
+            "Python·GIS",
+            "국가보훈부 장관상"
+          ]
+        },
+        {
+          "experience": "lotte",
+          "competency": "analysis",
+          "summary": "고객이 반복해서 묻는 질문과 이동 동선을 살폈습니다. 빨대 위치 안내판과 퇴장 동선 주변 홍보물 배치를 제안하고, 이후 질문과 반응을 지켜봤습니다.",
+          "keyFigures": [
+            "고객 응대",
+            "안내·홍보물 배치 제안"
+          ]
+        }
+      ],
+      "competencies": [
+        {
+          "id": "proposal",
+          "name": "제안과 설득",
+          "summary": "지오컵 후원 이력이 있는 기업을 조사했습니다. 필요한 물품과 참가 규모, 기업 제품이 노출될 방법을 제안서에 담아 음료 3종을 확보했습니다.",
+          "stats": [
+            {
+              "value": 720,
+              "suffix": "병",
+              "label": "지오컵 음료 3종 후원 유치"
+            },
+            {
+              "text": "후원 제안서",
+              "label": "참여 수요·홍보 효과·후원 방식 제안"
+            }
+          ],
+          "links": [
+            {
+              "label": "지오컵 후원 제안",
+              "experience": "geocup"
+            }
+          ],
+          "image": {
+            "src": "./assets/media/geocup-day-group-v8.webp",
+            "alt": "주간 축구장에서 제3회 GEO CUP 현수막과 함께 모인 여러 팀의 참가자들",
+            "position": "center 45%",
+            "width": 1440,
+            "height": 811
+          }
+        },
+        {
+          "id": "analysis",
+          "name": "고객·시장 분석",
+          "summary": "신한 20+ 뛰어요를 직접 사용하고 경쟁 서비스를 비교해 집중 타깃과 홍보 전략을 제안했습니다. 공모전에서는 지역별 수요를 데이터로 살폈고, 영화관에서는 고객 질문과 동선을 관찰했습니다.",
+          "stats": [
+            {
+              "text": "최우수팀",
+              "label": "신한 20+ 뛰어요 인사이트 보고서 공모전"
+            },
+            {
+              "text": "3C·STP·4P",
+              "label": "고객·경쟁 서비스 분석과 전략 제안"
+            },
+            {
+              "text": "데이터·GIS",
+              "label": "지역 수요와 의료 접근성 시각화"
+            }
+          ],
+          "links": [
+            {
+              "label": "인사이트 보고서",
+              "experience": "shinhan",
+              "tab": 0
+            },
+            {
+              "label": "데이터 분석 공모전",
+              "experience": "veterans",
+              "tab": 0
+            },
+            {
+              "label": "롯데시네마 고객 응대",
+              "experience": "lotte"
+            }
+          ],
+          "image": {
+            "src": "./assets/media/shinhan-cover-v13.webp",
+            "alt": "20+ 뛰어요 인사이트 보고서: 뛰어보니 보이더라 제목면",
+            "position": "center",
+            "width": 2000,
+            "height": 1124
+          }
+        },
+        {
+          "id": "execution",
+          "name": "현장 실행",
+          "summary": "사업 설명회와 간담회에서 명단, 현장 세팅, 접수와 안내를 맡았습니다. HIFIVE에서는 소비자 참여형 브랜드 홍보안을 팀과 함께 기획했습니다.",
+          "stats": [
+            {
+              "value": 5,
+              "suffix": "회",
+              "label": "K-뉴딜 사업 설명회 운영지원"
+            },
+            {
+              "text": "약 40~70명",
+              "label": "사업 설명회 회당 참석"
+            },
+            {
+              "text": "간담회 운영지원",
+              "label": "정책 간담회·10대 그룹 간담회"
+            }
+          ],
+          "links": [
+            {
+              "label": "설명회·간담회 운영지원",
+              "experience": "kcci",
+              "tab": 2
+            },
+            {
+              "label": "HIFIVE 브랜드 홍보 기획",
+              "experience": "hifive"
+            }
+          ],
+          "image": {
+            "src": "./assets/media/k-newdeal-briefing-audience-v2.webp",
+            "alt": "참석자들이 자리한 K-뉴딜 사업 설명회 현장. 얼굴과 화면 내용은 모자이크 처리했습니다.",
+            "position": "center",
+            "width": 1920,
+            "height": 1440
+          }
+        },
+        {
+          "id": "relationship",
+          "name": "관계 구축",
+          "summary": "FC 엠제트에서 회원과 경기 상대팀을 모으고 일정을 맞췄습니다. Team-Mate에서는 서로 다른 기수의 멘토·멘티가 만나는 교류 행사를 기획하고 수료식 사회를 맡았습니다.",
+          "stats": [
+            {
+              "value": 4,
+              "suffix": "명",
+              "label": "FC 엠제트 창단 당시 인원"
+            },
+            {
+              "value": 19,
+              "suffix": "명",
+              "label": "Team-Mate 4기 참여"
+            },
+            {
+              "value": 33,
+              "suffix": "명",
+              "label": "원팀데이 참석(1~4기 멘토·멘티)"
+            }
+          ],
+          "links": [
+            {
+              "label": "FC 엠제트 운영",
+              "experience": "fcmz"
+            },
+            {
+              "label": "Team-Mate 교류 행사",
+              "experience": "kcci",
+              "tab": 0
+            }
+          ],
+          "image": {
+            "src": "./assets/media/fcmz-uniform-team-v8.webp",
+            "alt": "FC MZ 로고가 선명한 검은 유니폼을 입고 축구장에 모인 동아리 구성원들의 단체사진",
+            "position": "center 45%",
+            "width": 1600,
+            "height": 1067
+          }
+        }
+      ]
+    }
+  }
 };

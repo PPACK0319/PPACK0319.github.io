@@ -58,7 +58,45 @@ check(JSON.stringify(data.experiences.find(exp=>exp.id==='kcci')?.detailGroups.m
 check(!data.experiences.some(exp=>(exp.images??[]).some(img=>img.src.endsWith('team-mate-stage.webp')||img.src.endsWith('team-mate-logo-v10.png'))),'Replaced Team-Mate media is still referenced');
 for(const award of data.awards)check(award.profile===true||ids.includes(award.experienceId),`Award has no target: ${award.title}`);
 for(const row of data.journey)if(row.experienceId)check(ids.includes(row.experienceId),`Journey has no target: ${row.title}`);
-for(const link of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g))check(await exists(resolve(dist,link[1])),`Missing HTML asset: ${link[1]}`);
+async function checkPageAssets(page, directory) {
+  for (const [, path] of page.matchAll(/(?:src|href)="(\.\.?\/[^"#]*)"/g)) {
+    const target = path.endsWith('/') ? path + 'index.html' : path;
+    check(await exists(resolve(directory,target)),`Missing HTML asset: ${directory}/${path}`);
+  }
+}
+await checkPageAssets(html,dist);
+const byId = new Map(data.experiences.map((item) => [item.id,item]));
+for (const slug of ['hrd','sales']) {
+  const variant = data.variants[slug];
+  const directory = join(dist,slug);
+  const page = await readFile(join(directory,'index.html'),'utf8');
+  const competencyIds = variant.competencies.map((entry) => entry.id);
+  check(competencyIds.length === 4 && new Set(competencyIds).size === 4,`Invalid competency list: ${slug}`);
+  check(variant.cards.length > 0 && new Set(variant.cards.map((card) => card.experience)).size === variant.cards.length,`Invalid experience cards: ${slug}`);
+  check(page.includes(`data-portfolio-variant="${slug}"`) && page.includes(`data-portfolio-link="${slug}" aria-current="page"`),`Wrong page variant: ${slug}`);
+  check(page.includes(`https://ppack0319.github.io/${slug}/`) && !page.includes('<base '),`Wrong page URL: ${slug}`);
+  check(page.includes('<meta name="robots" content="noindex, nofollow">'),`Missing robots policy: ${slug}`);
+  const anchors = [...page.matchAll(/href="#competency-([^"]+)"/g)].map((match) => match[1]);
+  check(JSON.stringify(anchors) === JSON.stringify(competencyIds),`Hero competency links are out of order: ${slug}`);
+  for (const card of variant.cards) {
+    check(competencyIds.includes(card.competency),`Unmapped experience card competency: ${slug}/${card.experience}`);
+    if (card.imageFile) {
+      const images = byId.get(card.experience)?.images ?? [];
+      check(images.some((image) => image.src.endsWith('/' + card.imageFile)),`Missing card image: ${slug}/${card.imageFile}`);
+    }
+  }
+  for (const entry of variant.competencies) {
+    check(variant.cards.some((card) => card.competency === entry.id),`Empty competency filter: ${slug}/${entry.id}`);
+    if (entry.image) check(await exists(resolve(dist,entry.image.src)),`Missing competency image: ${slug}/${entry.id}`);
+  }
+  const links = [...variant.cards,...variant.competencies.flatMap((entry) => entry.links)];
+  for (const {experience,tab} of links) {
+    const item = byId.get(experience);
+    check(Boolean(item),`Invalid experience link: ${slug}/${experience}`);
+    if (tab !== undefined) check(Number.isInteger(tab) && Boolean(item?.detailGroups[tab]),`Invalid experience tab: ${slug}/${experience}/${tab}`);
+  }
+  await checkPageAssets(page,directory);
+}
 const walk=async(dir)=>{const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const path=join(dir,e.name);if(e.isDirectory())files.push(...await walk(path));else files.push(path);}return files;};
 const files=await walk(dist);
 const restrictedMedia=['geocup-proposal.webp','gwangjin-context.webp','gwangjin-result.webp','gyeongnam-context.webp','gyeongnam-map.webp','gyeongnam-method.webp','gyeongnam-presentation-photo.webp','shinhan-insight-presentation-photo.webp','shinhan-insight.webp','shinhan-promotion.webp','veterans-context.webp','veterans-map.webp','veterans-method.webp','veterans-presentation-photo.webp','yeongcheon-context.webp','yeongcheon-cover.webp','yeongcheon-map.webp','yeongcheon-presentation-photo.webp','yeongcheon-process.webp'];

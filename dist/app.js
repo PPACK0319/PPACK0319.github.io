@@ -9,14 +9,15 @@
   const body = $('#detailBody');
   const toast = $('#toast');
   const content = window.PORTFOLIO_CONTENT ?? {experiences:[],awards:[],journey:[],certifications:[]};
+  const variant = content.variants?.[document.documentElement.dataset.portfolioVariant];
+  const {assetUrl} = window.PortfolioDetails;
   const labels = { hrd: '대표 경험', competition: '공모전·수상', activity: '대외활동', work: '실무·프로젝트' };
   let currentId = null;
   let toastTimer;
   let viewerImages = [];
   let viewerIndex = 0;
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  const safeAsset = (path) => typeof path === 'string' && /^\.\/assets\/[\w\-./]+$/.test(path) ? path : '';
-  const imagesFor = (item) => (item.images ?? []).filter((img) => safeAsset(img.src));
+  const imagesFor = (item) => (item.images ?? []).filter((img) => assetUrl(img.src));
   const paragraph = (text) => `<p>${escape(text)}</p>`;
   const list = (items) => `<ul>${items.map((text) => `<li>${escape(text)}</li>`).join('')}</ul>`;
   const section = (title, contents) => contents ? `<section class="detail-section"><h3>${escape(title)}</h3>${contents}</section>` : '';
@@ -32,9 +33,9 @@
     toastTimer = setTimeout(() => { toast.hidden = true; }, 3500);
   }
   // Representative cards stay selected; awarded collection members also open from their award rows.
-  const isFeatured = (id) => content.experiences.some((item) => item.id === id && item.hrd) || content.experiences.some((item) => item.detailCollection?.experienceIds?.includes(id));
-  const competencies = content.competencies ?? [];
-  const competencyOf = (item) => competencies.find((entry) => entry.id === item.competency);
+  const isFeatured = (id) => variant?.cards.some((card) => card.experience === id) || content.experiences.some((item) => (item.id === id && item.hrd) || item.detailCollection?.experienceIds?.includes(id));
+  const competencies = variant?.competencies ?? content.competencies ?? [];
+  const experienceById = new Map(content.experiences.map((item) => [item.id,item]));
   // Cards follow the competency order, and inside one competency the order of its activity chips.
   const competencyRank = (item) => {
     const rank = competencies.findIndex((entry) => entry.id === item.competency);
@@ -42,6 +43,8 @@
     const chip = competencies[rank].links?.findIndex((link) => link.experience === item.id) ?? -1;
     return rank * 100 + (chip < 0 ? 99 : chip);
   };
+  const cards = variant ? variant.cards.map((card) => ({...card,item:experienceById.get(card.experience)})) :
+    content.experiences.filter((item) => item.hrd).sort((a,b) => competencyRank(a) - competencyRank(b)).map((item) => ({item,competency:item.competency}));
   const themes = ['theme-dark', 'theme-soft', 'theme-cobalt', 'theme-light'];
   const statValue = (stat) => stat.text ? `<span class="stat-value">${escape(stat.text)}</span>` : `<span class="stat-value"><span data-count="${Number(stat.value)}">${Number(stat.value).toLocaleString('ko-KR')}</span><small>${escape(stat.suffix ?? '')}</small></span>`;
   // Four competencies come first; each chip opens the activity (and tab) it is drawn from.
@@ -49,7 +52,8 @@
     const stack = $('#competencyStack');
     if (!stack) return;
     stack.innerHTML = competencies.map((entry, index) => {
-      const image = safeAsset(entry.image?.src) ? `<figure class="comp-media"><img src="${escape(entry.image.src)}" alt="${escape(entry.image.alt)}" loading="lazy" decoding="async" style="--pos:${escape(entry.image.position ?? 'center')}"></figure>` : '';
+      const src = assetUrl(entry.image?.src);
+      const image = src ? `<figure class="comp-media"><img src="${escape(src)}" alt="${escape(entry.image.alt)}" loading="lazy" decoding="async" style="--pos:${escape(entry.image.position ?? 'center')}"></figure>` : '';
       const stats = (entry.stats ?? []).map((stat) => `<div class="comp-stat">${statValue(stat)}<span class="stat-label">${escape(window.PortfolioDetails.glue(stat.label))}</span></div>`).join('');
       const links = (entry.links ?? []).filter((link) => content.experiences.some((item) => item.id === link.experience)).map((link) => `<button type="button" class="comp-link" data-experience="${escape(link.experience)}"${Number.isInteger(link.tab) ? ` data-tab="${link.tab}"` : ''}>${escape(window.PortfolioDetails.glue(link.label))}</button>`).join('');
       // Wide photos get a wider column and keep their own shape; tall ones are trimmed only a little.
@@ -69,7 +73,7 @@
   function renderFilter() {
     const filter = $('#experienceFilter');
     if (!filter) return;
-    const used = competencies.filter((entry) => content.experiences.some((item) => item.hrd && item.competency === entry.id));
+    const used = competencies.filter((entry) => cards.some((card) => card.competency === entry.id));
     filter.innerHTML = [{id:'all', name:'전체'}, ...used].map((entry) => `<button type="button" class="pill-tab" data-filter="${escape(entry.id)}" aria-pressed="${entry.id === activeFilter}">${escape(entry.name)}</button>`).join('');
     filter.addEventListener('click', (event) => {
       const button = event.target.closest('[data-filter]');
@@ -86,13 +90,16 @@
     });
   }
   function renderCards() {
-    const items = content.experiences.filter((item) => item.hrd).map((item, order) => ({item, order})).sort((a, b) => competencyRank(a.item) - competencyRank(b.item) || a.order - b.order).map(({item}) => item);
     grid.setAttribute('aria-busy', 'false');
-    grid.innerHTML = items.map((item) => {
-      const first = imagesFor(item)[0];
-      const media = first ? `<div class="card-media${first.kind === 'photo' ? ' is-photo' : ''}${Number(first.height) > Number(first.width) * 1.2 ? ' is-portrait' : ''}"><img src="${escape(safeAsset(first.src))}" alt="${escape(first.alt)}" width="${Number(first.width) || 1200}" height="${Number(first.height) || 800}" loading="lazy" decoding="async"></div>` : '';
-      const tag = competencyOf(item)?.name ?? item.hrdLabel ?? labels[item.type];
-      return `<button type="button" class="experience-card${first ? '' : ' is-text'}" data-experience="${escape(item.id)}" data-competency="${escape(item.competency ?? '')}" data-reveal aria-label="${escape(item.title)} 자세히 보기">${media}<div class="card-content"><span class="card-tag">${escape(tag)}</span><h3>${escape(window.PortfolioDetails.glue(item.title))}</h3><p class="card-summary">${window.PortfolioDetails.rich(item.takeaway ?? item.summary, item.keyFigures, new Set())}</p><span class="card-period">${escape(item.period)}</span></div></button>`;
+    grid.innerHTML = cards.map((card) => {
+      const {item} = card;
+      const images = imagesFor(item);
+      const first = images.find((img) => img.src.split('/').pop() === card.imageFile) ?? images[0];
+      const media = first ? `<div class="card-media${first.kind === 'photo' ? ' is-photo' : ''}${Number(first.height) > Number(first.width) * 1.2 ? ' is-portrait' : ''}"><img src="${escape(assetUrl(first.src))}" alt="${escape(first.alt)}" width="${Number(first.width) || 1200}" height="${Number(first.height) || 800}" loading="lazy" decoding="async"></div>` : '';
+      const tag = competencies.find((entry) => entry.id === card.competency)?.name ?? item.hrdLabel ?? labels[item.type];
+      const title = card.title ?? item.title;
+      const summary = card.summary ?? item.takeaway ?? item.summary;
+      return `<button type="button" class="experience-card${first ? '' : ' is-text'}" data-experience="${escape(item.id)}" data-competency="${escape(card.competency ?? '')}" data-reveal aria-label="${escape(title)} 자세히 보기">${media}<div class="card-content"><span class="card-tag">${escape(tag)}</span><h3>${escape(window.PortfolioDetails.glue(title))}</h3><p class="card-summary">${window.PortfolioDetails.rich(summary, card.keyFigures ?? item.keyFigures, new Set())}</p><span class="card-period">${escape(card.period ?? item.period)}</span></div></button>`;
     }).join('');
   }
   function renderAwards() {
@@ -113,20 +120,24 @@
     if (!target.open) target.showModal();
     target.scrollTop = 0;
   }
-  function openExperience(id, fromHash = false) {
-    const item = content.experiences.find((candidate) => candidate.id === id);
+  function openExperience(id, fromHash = false, tab) {
+    const item = experienceById.get(id);
     if (!item) { if (fromHash) announce('해당 경험을 찾을 수 없습니다. 목록에서 다시 선택해 주세요.', true); return; }
     // History traversal can emit both popstate and hashchange for the same route.
-    if (dialog.open && currentId === id) return;
+    if (dialog.open && currentId === id) {
+      if (Number.isInteger(tab)) dialog.querySelector(`[data-case-tab="${tab}"]`)?.click();
+      return;
+    }
     closeDialog(imageDialog);
     currentId = item.id;
-    const rendered = window.PortfolioDetails.render(item,labels[item.type]);
+    const initialTab = tab ?? variant?.cards.find((card) => card.experience === id)?.tab;
+    const rendered = window.PortfolioDetails.render(item,labels[item.type],initialTab);
     header.innerHTML = rendered.header;
     body.innerHTML = rendered.body;
     dialog.classList.add('experience-detail');
     $('#copyDetail').hidden = false;
     showDialog(dialog);
-    window.PortfolioDetails.mount(dialog,item);
+    window.PortfolioDetails.mount(dialog,item,rendered.activeTab);
     if (!fromHash && location.hash !== `#experience/${encodeURIComponent(id)}`) history.pushState({experience:id}, '', `#experience/${encodeURIComponent(id)}`);
   }
   function openProfile() {
@@ -146,7 +157,7 @@
   function showViewerImage(index) {
     viewerIndex = index;
     const image = viewerImages[index];
-    const src = safeAsset(image.src);
+    const src = assetUrl(image.src);
     if (!src) return;
     $('#viewerImage').src = src;
     $('#viewerImage').alt = image.alt;
@@ -198,7 +209,14 @@
     catch { announce('링크를 복사하지 못했습니다. 주소창의 주소를 직접 복사해 주세요.', true); }
   }
   function printSummary() { closeDialog(imageDialog); closeDialog(actionDialog); closeDialog(dialog); requestAnimationFrame(() => window.print()); }
-  document.addEventListener('click', (event) => { const image = event.target.closest('[data-image-src]'); if (image) { openImage(image); return; } const profile = event.target.closest('[data-profile]'); if (profile) { openProfile(); return; } const card = event.target.closest('[data-experience]'); if (!card) return; openExperience(card.dataset.experience); if (card.dataset.tab) dialog.querySelector(`[data-case-tab="${card.dataset.tab}"]`)?.click(); });
+  document.addEventListener('click', (event) => {
+    const image = event.target.closest('[data-image-src]');
+    if (image) { openImage(image); return; }
+    const profile = event.target.closest('[data-profile]');
+    if (profile) { openProfile(); return; }
+    const card = event.target.closest('[data-experience]');
+    if (card) openExperience(card.dataset.experience, false, card.hasAttribute('data-tab') ? Number(card.dataset.tab) : undefined);
+  });
   $('#closeDetail').addEventListener('click', () => closeDialog(dialog));
   $('#backToList').addEventListener('click', () => closeDialog(dialog));
   $('#copyDetail').addEventListener('click', () => copyLink(true));

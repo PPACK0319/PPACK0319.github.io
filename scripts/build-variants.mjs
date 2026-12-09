@@ -32,6 +32,7 @@ for (const slug of ['hrd', 'sales']) {
   const substitutions = [
     [/<html lang="ko">/, `<html lang="ko" data-portfolio-variant="${slug}">`],
     [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+    [/<link rel="icon" href="[^"]*" type="image\/svg\+xml">/, `<link rel="icon" href="${escape(variant.favicon ?? './assets/favicon-jh.svg')}" type="image/svg+xml">`],
     [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${lead}">`],
     [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`],
     [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${lead}">`],

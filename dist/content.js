@@ -3039,7 +3039,8 @@ window.PORTFOLIO_CONTENT = {
             "height": 1067
           }
         }
-      ]
+      ],
+      "favicon": "./assets/favicon-hr.svg"
     },
     "sales": {
       "role": "영업·영업관리",
@@ -3260,7 +3261,8 @@ window.PORTFOLIO_CONTENT = {
             "height": 1067
           }
         }
-      ]
+      ],
+      "favicon": "./assets/favicon-sales.svg"
     }
   }
 };

@@ -121,7 +121,14 @@
     target.scrollTop = 0;
   }
   function openExperience(id, fromHash = false, tab) {
-    const item = experienceById.get(id);
+    // A bundled contest opens inside its bundle; an item the page does not list stays closed even from a typed link.
+    const bundle = content.experiences.find((entry) => entry.id !== id && entry.detailCollection?.experienceIds?.includes(id));
+    if (bundle) {
+      if (fromHash) history.replaceState(null, '', `#experience/${encodeURIComponent(bundle.id)}`);
+      return openExperience(bundle.id, fromHash, bundle.detailCollection.experienceIds.indexOf(id));
+    }
+    const listed = isFeatured(id) || competencies.some((entry) => entry.links?.some((link) => link.experience === id));
+    const item = listed ? experienceById.get(id) : null;
     if (!item) { if (fromHash) announce('해당 경험을 찾을 수 없습니다. 목록에서 다시 선택해 주세요.', true); return; }
     // History traversal can emit both popstate and hashchange for the same route.
     if (dialog.open && currentId === id) {

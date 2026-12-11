@@ -37,7 +37,7 @@ for (const slug of ['hrd', 'sales']) {
     [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${title}">`],
     [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${lead}">`],
     [/<meta property="og:url" content="([^"]*)">/, `<meta property="og:url" content="https://ppack0319.github.io/${path}/">`],
-    [/<p class="hero-kicker" data-reveal>[^<]*<\/p>/, `<p class="hero-kicker" data-reveal>박중훈 · 희망 직무 ${escape(variant.role)}</p>`],
+    [/<p class="hero-kicker" data-reveal>[^<]*<\/p>/, `<p class="hero-kicker" data-reveal>${escape(variant.kicker ?? variant.role)}</p>`],
     [/<p class="hero-lead" data-reveal>[^<]*<\/p>/, `<p class="hero-lead" data-reveal>${lead}</p>`],
     [/<ol class="hero-skills" id="heroSkills"[^>]*>.*?<\/ol>/, `<ol class="hero-skills" id="heroSkills" aria-labelledby="heroSkillsLabel" data-reveal>${skills}</ol>`],
   ];

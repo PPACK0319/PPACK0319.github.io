@@ -39,8 +39,19 @@ for (const slug of ['hrd', 'sales']) {
     [/<meta property="og:url" content="([^"]*)">/, `<meta property="og:url" content="https://ppack0319.github.io/${path}/">`],
     [/<p class="hero-kicker" data-reveal>[^<]*<\/p>/, `<p class="hero-kicker" data-reveal>박중훈 · 희망 직무 ${escape(variant.role)}</p>`],
     [/<p class="hero-lead" data-reveal>[^<]*<\/p>/, `<p class="hero-lead" data-reveal>${lead}</p>`],
-    [/<ol class="hero-skills" id="heroSkills"[^>]*>.*?<\/ol>/, `<ol class="hero-skills" id="heroSkills" aria-label="네 가지 역량" data-reveal>${skills}</ol>`],
+    [/<ol class="hero-skills" id="heroSkills"[^>]*>.*?<\/ol>/, `<ol class="hero-skills" id="heroSkills" aria-labelledby="heroSkillsLabel" data-reveal>${skills}</ol>`],
   ];
+  // A version may bring its own intro paragraphs; otherwise it keeps the shared one.
+  if (variant.intro?.length) {
+    const paragraphs = variant.intro.map((text) => `<p>${escape(text)}</p>`).join('');
+    substitutions.push([/<div class="profile-intro"><h3>소개<\/h3>.*?<\/div>/, `<div class="profile-intro"><h3>소개</h3>${paragraphs}</div>`]);
+  }
+  // Each version's key figures are written into the page, so the first paint already shows them.
+  if (variant.highlights?.length) {
+    const figures = variant.highlights.map(({value, suffix, label, note}) =>
+      `<li class="highlight"><span class="highlight-value"><span data-count="${Number(value)}">${String(Number(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span><small>${escape(suffix)}</small></span><span class="highlight-label">${escape(label)}</span><span class="highlight-note">${escape(note)}</span></li>`).join('');
+    substitutions.push([/<ul class="highlight-list" id="highlightList"[^>]*>.*?<\/ul>/, `<ul class="highlight-list" id="highlightList" aria-label="숫자로 보는 활동" data-reveal>${figures}</ul>`]);
+  }
   const html = substitutions.reduce((page, [pattern, replacement]) => substitute(page, pattern, replacement), template)
     .replace(/\b(src|href)="\.\//g, '$1="../');
 

@@ -62,6 +62,33 @@
       return `<article class="comp-card ${themes[index % themes.length]}${ratio >= 1.15 ? ' is-wide' : ''}" id="competency-${escape(entry.id)}" style="--i:${index};--box:${box.toFixed(3)}" aria-labelledby="competency-${escape(entry.id)}-name"><div class="comp-copy"><h3 class="comp-name" id="competency-${escape(entry.id)}-name">${escape(entry.name)}</h3><p class="comp-summary">${escape(window.PortfolioDetails.glue(entry.summary))}</p><div class="comp-stats">${stats}</div><div class="comp-links" aria-label="${escape(entry.name)} 관련 활동">${links}</div></div>${image}</article>`;
     }).join('');
   }
+  // On phones the intro shows its first paragraph and opens the rest on request, so the key figures stay
+  // near the top. Without JavaScript, or on wider screens, every paragraph shows.
+  function setupIntro() {
+    const intro = $('.profile-intro');
+    if (!intro || intro.querySelectorAll('p').length < 2) return;
+    intro.id = 'profileIntro';
+    intro.classList.add('is-collapsible');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'intro-more';
+    button.setAttribute('aria-controls', intro.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = '소개 더 보기';
+    button.addEventListener('click', () => {
+      const open = intro.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '소개 접기' : '소개 더 보기';
+    });
+    intro.append(button);
+  }
+  // Key figures open the dark band; each job page brings its own set, the full page uses content.highlights.
+  function renderHighlights() {
+    const list = $('#highlightList');
+    const items = variant?.highlights ?? content.highlights;
+    if (!list || !items?.length) return;
+    list.innerHTML = items.map((item) => `<li class="highlight"><span class="highlight-value"><span data-count="${Number(item.value)}">${Number(item.value).toLocaleString('ko-KR')}</span><small>${escape(item.suffix)}</small></span><span class="highlight-label">${escape(window.PortfolioDetails.glue(item.label))}</span><span class="highlight-note">${escape(window.PortfolioDetails.glue(item.note))}</span></li>`).join('');
+  }
   function renderMarquee() {
     const track = $('#marqueeTrack');
     if (!track || !content.awards?.length) return;
@@ -239,7 +266,7 @@
   if (!content?.experiences?.length) { grid.setAttribute('aria-busy','false'); grid.innerHTML = '<p class="empty-state">경험 정보를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>'; announce('경험 정보를 불러오지 못했습니다.', true); return; }
   if ($('#profileGpa') && content.profile?.gpa) $('#profileGpa').textContent = content.profile.gpa;
   if ($('#profileCertifications') && content.certifications?.length) $('#profileCertifications').innerHTML = content.certifications.map((cert) => `<li>${escape(cert.name.replace('정보기술자격 ITQ','ITQ'))}</li>`).join('');
-  renderCompetencies(); renderMarquee(); renderFilter(); renderCards(); renderAwards(); syncHash();
+  renderCompetencies(); setupIntro(); renderHighlights(); renderMarquee(); renderFilter(); renderCards(); renderAwards(); syncHash();
   window.PortfolioMotion?.observe();
   document.dispatchEvent(new CustomEvent('portfolio:rendered'));
 })();

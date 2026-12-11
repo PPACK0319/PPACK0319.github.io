@@ -1,5 +1,5 @@
 'use strict';
-// Page motion: headline reveal, fade-up on scroll, cycling competency pills, stacked competency cards,
+// Page motion: headline reveal, fade-up on scroll, stacked competency cards,
 // number count-up, scroll progress and the active menu item. Nothing here moves under reduced motion.
 (() => {
   const root = document.documentElement;
@@ -55,23 +55,6 @@
       });
     }, {rootMargin: '0px 0px -8% 0px', threshold: 0.12});
     for (const node of targets) revealer.observe(node);
-  }
-
-  // Hero pills light up one after another while the hero is on screen.
-  function cyclePills() {
-    const pills = [...document.querySelectorAll('#heroSkills li')];
-    if (!motion || pills.length < 2) return;
-    let index = -1, timer = null, paused = false;
-    const step = () => { if (paused) return; pills.forEach((pill) => pill.classList.remove('is-active')); index = (index + 1) % pills.length; pills[index].classList.add('is-active'); };
-    const list = $('#heroSkills');
-    list.addEventListener('pointerenter', () => { paused = true; pills.forEach((pill) => pill.classList.remove('is-active')); });
-    list.addEventListener('pointerleave', () => { paused = false; });
-    list.addEventListener('focusin', () => { paused = true; pills.forEach((pill) => pill.classList.remove('is-active')); });
-    list.addEventListener('focusout', () => { paused = false; });
-    new IntersectionObserver(([entry]) => {
-      clearInterval(timer); timer = null;
-      if (entry.isIntersecting) { setTimeout(step, 900); timer = setInterval(step, 1700); }
-    }).observe($('#top'));
   }
 
   // Each stuck competency card shrinks and dims while the next one slides over it.
@@ -157,7 +140,6 @@
 
   function start() {
     observe();
-    cyclePills();
     activeNav();
     marquee();
     measure();

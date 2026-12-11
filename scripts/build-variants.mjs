@@ -25,7 +25,7 @@ for (const slug of ['hrd', 'sales']) {
     throw new Error(`Missing portfolio variant: ${slug}`);
   }
 
-  const title = escape(`박중훈 포트폴리오 | ${variant.role}`);
+  const title = escape(`박중훈 포트폴리오 | ${variant.kicker ?? variant.role}`);
   const lead = escape(variant.lead);
   const skills = variant.competencies.map(({id, name}) =>
     `<li><a href="#competency-${escape(id)}">${escape(name)}</a></li>`).join('');

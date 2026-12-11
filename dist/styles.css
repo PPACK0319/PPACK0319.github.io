@@ -82,7 +82,6 @@ h1, h2, h3, h4, h5 { text-wrap: balance; word-break: keep-all; }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-mark { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; background: var(--ink-deep); color: #fff; font-size: 16px; font-weight: 800; }
 .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
-.brand-motto { color: var(--steel); font-size: 14px; font-weight: 500; white-space: nowrap; }
 .pill-nav { display: flex; gap: 4px; margin-left: auto; padding: 4px; border: 1px solid var(--hairline-soft); border-radius: var(--r-pill); background: var(--canvas); }
 .pill-nav a { padding: 7px 16px; border-radius: var(--r-pill); color: var(--charcoal); font-size: 14.5px; font-weight: 700; transition: background-color .2s, color .2s; }
 .pill-nav a:hover { background: var(--surface); color: var(--ink); }
@@ -216,14 +215,6 @@ button.award-row:hover .award-badge { background: var(--canvas); }
 .career-content h3 { font-size: 19px; line-height: 1.5; font-weight: 800; letter-spacing: -.03em; }
 .career-content p { margin-top: 6px; color: var(--charcoal); font-size: 16px; line-height: 1.7; }
 
-.about-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding: clamp(32px, 5vw, 64px); border-radius: var(--r-xl); background: var(--surface); }
-.about-card h2 { font-size: 32px; font-weight: 820; letter-spacing: -.04em; }
-.about-text p { color: var(--charcoal); font-size: 18px; line-height: 1.85; }
-.about-text p + p { margin-top: 16px; }
-.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--hairline); }
-.about-facts .tag-list li { border-color: var(--hairline-soft); }
-.about-text > .about-facts:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-
 .site-footer { margin-top: clamp(96px, 12vw, 140px); border-top: 1px solid var(--hairline-soft); }
 .footer-shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; max-width: var(--page); margin: 0 auto; padding: 36px var(--gutter) 56px; color: var(--steel); font-size: 14px; }
 .footer-shell strong { color: var(--ink); font-size: 16px; }
@@ -314,9 +305,6 @@ dialog[open]::backdrop { animation: backdrop-enter .2s ease-out; }
 .motion-ok .comp-media img { transform: scale(1.12); transition: transform 1.4s var(--ease-out); }
 .motion-ok .comp-card.is-in .comp-media img { transform: scale(1); }
 
-@media (max-width: 1100px) {
-  .brand-motto { display: none; }
-}
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .profile-card { grid-template-columns: 200px minmax(0, 1fr); }
@@ -364,9 +352,6 @@ dialog[open]::backdrop { animation: backdrop-enter .2s ease-out; }
   .award-badge { justify-self: start; white-space: normal; }
   .career-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 4px; }
   .career-period { flex-direction: row; align-items: center; }
-  .about-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .about-text p { font-size: 16.5px; }
-  .about-facts { grid-template-columns: minmax(0, 1fr); }
   .fab { right: 16px; bottom: 16px; }
   .detail-dialog { position: fixed; inset: auto 0 0; width: 100vw; max-height: 94dvh; margin: 0; padding-bottom: env(safe-area-inset-bottom); border: 0; border-radius: 24px 24px 0 0; }
   .sheet-topline { min-height: 58px; padding: 14px 16px 6px; }
@@ -398,7 +383,7 @@ dialog[open]::backdrop { animation: backdrop-enter .2s ease-out; }
   body { overflow: visible !important; background: #fff; color: #000; }
   dialog { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
   dialog:not([open]) { display: none !important; }
-  .site-header, .scroll-progress, .band, .hero-skills-label, .profile-intro, .fab, .toast, .skip-link, .hero-actions, .hero-skills, .hero-kicker, #experiences, .about-text > p, .about-card > h2, .comp-media, .comp-links, .section-head .btn, .image-dialog, .actions-dialog { display: none !important; }
+  .site-header, .scroll-progress, .band, .hero-skills-label, .profile-intro, .fab, .toast, .skip-link, .hero-actions, .hero-skills, .hero-kicker, #experiences, .comp-media, .comp-links, .section-head .btn, .image-dialog, .actions-dialog { display: none !important; }
   [data-portfolio-variant] .hero-kicker { display: block !important; padding: 0; margin-bottom: 6px; background: none; color: #000; font-size: 9pt; }
   [data-reveal], .hero-line > span { opacity: 1 !important; transform: none !important; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 200px; min-height: 0; padding: 0 0 12px; }
@@ -424,8 +409,6 @@ dialog[open]::backdrop { animation: backdrop-enter .2s ease-out; }
   .award-title, .career-content h3 { font-size: 10pt; }
   .award-date, .award-badge, .career-content p, .career-date, .career-meta { font-size: 8.5pt; }
   button.award-row .award-badge::after, button.career-row h3::after { content: none; }
-  .about-card { display: block; padding: 0; background: none; }
-  .about-facts { margin-top: 8px; padding-top: 8px; border-top-color: #ccc; }
   .site-footer { margin-top: 18px; }
   .footer-shell { padding: 10px 0; font-size: 8pt; }
   .detail-dialog[open] { position: static; width: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }

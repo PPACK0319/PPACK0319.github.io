@@ -8,8 +8,23 @@
   const header = $('#detailHeader');
   const body = $('#detailBody');
   const toast = $('#toast');
-  const content = window.PORTFOLIO_CONTENT ?? {experiences:[],awards:[],journey:[],certifications:[]};
-  const variant = content.variants?.[document.documentElement.dataset.portfolioVariant];
+  const shared = window.PORTFOLIO_CONTENT ?? {experiences:[],awards:[],journey:[],certifications:[]};
+  const variant = shared.variants?.[document.documentElement.dataset.portfolioVariant];
+  // A job page may word the shared experiences its own way (variant.details, keyed by experience id and tab id).
+  // That wording goes into a copy made before anything reads it, so cards, links, awards, history and typed
+  // links all open the same text, and the shared data and the other pages stay as they are.
+  const ownWording = (item) => {
+    const own = variant.details?.[item.id];
+    if (!own) return item;
+    const {groups = {}, detailCollection, ...fields} = own;
+    return {...item, ...fields,
+      ...(detailCollection ? {detailCollection:{...item.detailCollection, ...detailCollection}} : {}),
+      detailGroups:(item.detailGroups ?? []).map((group) => ({...group, ...groups[group.id]}))};
+  };
+  const content = variant ? {...shared,
+    experiences:shared.experiences.map(ownWording),
+    journey:shared.journey.map((row) => ({...row, ...variant.journey?.[row.experienceId]})),
+    certifications:variant.certifications ?? shared.certifications} : shared;
   const {assetUrl} = window.PortfolioDetails;
   const labels = { hrd: '대표 경험', competition: '공모전·수상', activity: '대외활동', work: '실무·프로젝트' };
   let currentId = null;
@@ -126,7 +141,10 @@
       const tag = competencies.find((entry) => entry.id === card.competency)?.name ?? item.hrdLabel ?? labels[item.type];
       const title = card.title ?? item.title;
       const summary = card.summary ?? item.takeaway ?? item.summary;
-      return `<button type="button" class="experience-card${first ? '' : ' is-text'}" data-experience="${escape(item.id)}"${Number.isInteger(card.tab) ? ` data-tab="${card.tab}"` : ''} data-competency="${escape(card.competency ?? '')}" data-reveal aria-label="${escape(title)} 자세히 보기">${media}<div class="card-content"><span class="card-tag">${escape(tag)}</span><h3>${escape(window.PortfolioDetails.glue(title))}</h3><p class="card-summary">${window.PortfolioDetails.rich(summary, card.keyFigures ?? item.keyFigures, new Set())}</p><span class="card-period">${escape(card.period ?? item.period)}</span></div></button>`;
+      const {rich} = window.PortfolioDetails;
+      const text = card.facts ? `${card.org ? `<span class="card-org">${escape(window.PortfolioDetails.glue(card.org))}</span>` : ''}<span class="card-facts">${card.facts.map(([label,fact]) => `<span class="card-fact"><b>${escape(label)}</b><span>${rich(fact, card.keyFigures ?? [], new Set())}</span></span>`).join('')}</span>` :
+        `<p class="card-summary">${rich(summary, card.keyFigures ?? item.keyFigures, new Set())}</p>`;
+      return `<button type="button" class="experience-card${first ? '' : ' is-text'}" data-experience="${escape(item.id)}"${Number.isInteger(card.tab) ? ` data-tab="${card.tab}"` : ''} data-competency="${escape(card.competency ?? '')}" data-reveal aria-label="${escape(title)} 자세히 보기">${media}<div class="card-content"><span class="card-tag">${escape(tag)}</span><h3>${escape(window.PortfolioDetails.glue(title))}</h3>${text}<span class="card-period">${escape(card.period ?? item.period)}</span></div></button>`;
     }).join('');
   }
   function renderAwards() {
@@ -179,7 +197,7 @@
     window.PortfolioDetails.clear();
     dialog.classList.remove('experience-detail');
     currentId = null;
-    header.innerHTML = '<p class="detail-eyebrow">프로필</p><h2 id="detailTitle">박중훈 <span class="profile-english">Park JungHun</span></h2><div class="detail-takeaway"><span>한 줄 소개</span><p>소통은 유연하게, AI는 능숙하게.</p></div><p class="detail-summary">' + escape([...document.querySelectorAll('.profile-info > div[data-summary]')].map((row) => `${row.querySelector('dt').textContent} ${row.querySelector('dd').textContent}`).join(' · ')) + '</p>';
+    header.innerHTML = '<p class="detail-eyebrow">프로필</p><h2 id="detailTitle">박중훈 <span class="profile-english">Park JungHun</span></h2><div class="detail-takeaway"><span>한 줄 소개</span><p>' + escape(variant?.profileLine ?? '소통은 유연하게, AI는 능숙하게.') + '</p></div><p class="detail-summary">' + escape([...document.querySelectorAll('.profile-info > div[data-summary]')].map((row) => `${row.querySelector('dt').textContent} ${row.querySelector('dd').textContent}`).join(' · ')) + '</p>';
     body.innerHTML = section('학업', paragraph(content.profile?.education ?? '건국대학교 지리학과 / 기술경영학과 복수전공')) + section('학점', content.profile?.gpa ? paragraph([content.profile.gpa, content.profile.gpaNote].filter(Boolean).join(' · ')) : '') + section('자격증', content.certifications?.length ? list(content.certifications.map((cert) => `${cert.name}${cert.date ? ' · ' + cert.date : ''}`)) : '') + section('주요 이력', content.journey.map((row) => `<div class="profile-history"><strong>${escape(row.title)}</strong><p>${escape(row.period)}${row.periodNote ? ' · '+escape(row.periodNote) : ''} · ${escape(row.role)}</p></div>`).join('')) + section('학업·활동 수상', content.awards.some((award) => award.profile) ? list(content.awards.filter((award) => award.profile).map((award) => `${award.title} · ${award.award} · ${award.date}`)) : '') + section('다루는 도구', '<p>Excel · PowerPoint · 한글(HWP) · Word · ArcGIS · QGIS · AI(ChatGPT Codex, Claude Code)</p>');
     $('#copyDetail').hidden = true;
     showDialog(dialog);
@@ -260,13 +278,18 @@
   $('#sharePortfolio').addEventListener('click', () => { closeDialog(actionDialog); copyLink(); });
     for (const selector of ['#printResume', '#printJourney', '#printPortfolio']) $(selector).addEventListener('click', printSummary);
   $('#goTop').addEventListener('click', () => { closeDialog(actionDialog); window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); });
+  // An anchor from an earlier version of a job page leads to the section that took its place.
+  function movedAnchor() {
+    const moved = variant?.movedAnchors?.[location.hash.slice(1)];
+    if (moved) location.replace(`#${moved}`);
+  }
   function syncHash() { if (location.hash.startsWith('#experience/')) { let id; try { id = decodeURIComponent(location.hash.slice(12)); } catch { return; } openExperience(id, true); } else if (dialog.open && currentId) closeDialog(dialog); }
-  window.addEventListener('hashchange', syncHash);
+  window.addEventListener('hashchange', () => { syncHash(); movedAnchor(); });
   window.addEventListener('popstate', syncHash);
   if (!content?.experiences?.length) { grid.setAttribute('aria-busy','false'); grid.innerHTML = '<p class="empty-state">경험 정보를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>'; announce('경험 정보를 불러오지 못했습니다.', true); return; }
   if ($('#profileGpa') && content.profile?.gpa) $('#profileGpa').textContent = content.profile.gpa;
   if ($('#profileCertifications') && content.certifications?.length) $('#profileCertifications').innerHTML = content.certifications.map((cert) => `<li>${escape(cert.name.replace('정보기술자격 ITQ','ITQ'))}</li>`).join('');
-  renderCompetencies(); setupIntro(); renderHighlights(); renderMarquee(); renderFilter(); renderCards(); renderAwards(); syncHash();
+  renderCompetencies(); setupIntro(); renderHighlights(); renderMarquee(); renderFilter(); renderCards(); renderAwards(); syncHash(); movedAnchor();
   window.PortfolioMotion?.observe();
   document.dispatchEvent(new CustomEvent('portfolio:rendered'));
 })();

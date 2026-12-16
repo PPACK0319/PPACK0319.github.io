@@ -83,6 +83,7 @@ for (const slug of ['hrd','sales']) {
   const anchors = [...page.matchAll(/href="#competency-([^"]+)"/g)].map((match) => match[1]);
   check(JSON.stringify(anchors) === JSON.stringify(competencyIds),`Hero competency links are out of order: ${slug}`);
   for (const card of variant.cards) {
+    check(!card.facts || (card.facts.length === 3 && card.facts.every((row) => row.length === 2 && row.every((part) => part.trim())) && (card.keyFigures ?? []).every((key) => card.facts.some((row) => row[1].includes(key)))), `Invalid card lines: ${slug}/${card.experience}`);
     check(competencyIds.includes(card.competency),`Unmapped experience card competency: ${slug}/${card.experience}`);
     if (card.imageFile) {
       const images = byId.get(card.experience)?.images ?? [];
@@ -99,6 +100,21 @@ for (const slug of ['hrd','sales']) {
     check(Boolean(item),`Invalid experience link: ${slug}/${experience}`);
     if (tab !== undefined) check(Number.isInteger(tab) && Boolean(item?.detailGroups[tab]),`Invalid experience tab: ${slug}/${experience}/${tab}`);
   }
+  for (const [id,own] of Object.entries(variant.details ?? {})) {
+    const item = byId.get(id);
+    check(Boolean(item),`Own wording has no experience: ${slug}/${id}`);
+    const names = new Set((item?.images ?? []).map((image) => image.src.split('/').pop()));
+    for (const [groupId,group] of Object.entries(own.groups ?? {})) {
+      check(Boolean(item?.detailGroups.some((entry) => entry.id === groupId)),`Own wording has no tab: ${slug}/${id}/${groupId}`);
+      check(group.role === undefined || Boolean(group.role.trim()),`Empty role: ${slug}/${id}/${groupId}`);
+      check(group.sections === undefined || group.sections.length > 0,`Empty detail group: ${slug}/${id}/${groupId}`);
+      for (const part of group.sections ?? []) check(Boolean(part.title?.trim() && part.items?.length && part.items.every((text) => typeof text === 'string' && text.trim())),`Invalid structured section: ${slug}/${id}/${groupId}`);
+      for (const name of group.imageFiles ?? []) check(names.has(name),`Unmapped group image: ${slug}/${id}/${groupId}/${name}`);
+    }
+  }
+  for (const id of Object.keys(variant.journey ?? {})) check(data.journey.some((row) => row.experienceId === id),`Own history line has no row: ${slug}/${id}`);
+  for (const [from,to] of Object.entries(variant.movedAnchors ?? {})) check(!competencyIds.includes(from.replace('competency-','')) && competencyIds.includes(to.replace('competency-','')),`Moved anchor leads nowhere: ${slug}/${from}`);
+  if (variant.heroLines) check(variant.heroLines.every((line) => page.includes(`>${line}</span></span>`)),`Wrong page title line: ${slug}`);
   await checkPageAssets(page,directory);
 }
 const walk=async(dir)=>{const files=[];for(const e of await readdir(dir,{withFileTypes:true})){const path=join(dir,e.name);if(e.isDirectory())files.push(...await walk(path));else files.push(path);}return files;};

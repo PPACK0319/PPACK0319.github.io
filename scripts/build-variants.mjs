@@ -41,6 +41,17 @@ for (const slug of ['hrd', 'sales']) {
     [/<p class="hero-lead" data-reveal>[^<]*<\/p>/, `<p class="hero-lead" data-reveal>${lead}</p>`],
     [/<ol class="hero-skills" id="heroSkills"[^>]*>.*?<\/ol>/, `<ol class="hero-skills" id="heroSkills" aria-labelledby="heroSkillsLabel" data-reveal>${skills}</ol>`],
   ];
+  // A version may bring its own title, one line per entry; otherwise the shared two-line title stays.
+  if (variant.heroLines?.length) {
+    const lines = variant.heroLines.map((line, index, all) =>
+      `<span class="hero-line"${index ? ` style="--line:${index}"` : ''}><span${index === all.length - 1 ? ' class="hero-accent"' : ''}>${escape(line)}</span></span>`).join('');
+    substitutions.push([/<h1 class="hero-title" id="heroTitle"[^>]*>.*?<\/h1>/, `<h1 class="hero-title is-sentence" id="heroTitle" aria-label="${escape(variant.heroLines.join(' '))}">${lines}</h1>`]);
+  }
+  // The certificate tags are in the page before any script runs, so a version's own list goes in here too.
+  if (variant.certifications?.length) {
+    const tags = variant.certifications.map(({name}) => `<li>${escape(name.replace('정보기술자격 ITQ', 'ITQ'))}</li>`).join('');
+    substitutions.push([/<ul class="tag-list" id="profileCertifications">.*?<\/ul>/, `<ul class="tag-list" id="profileCertifications">${tags}</ul>`]);
+  }
   // A version may bring its own intro paragraphs; otherwise it keeps the shared one.
   if (variant.intro?.length) {
     const paragraphs = variant.intro.map((text) => `<p>${escape(text)}</p>`).join('');

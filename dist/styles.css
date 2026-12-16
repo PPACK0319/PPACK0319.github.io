@@ -91,6 +91,9 @@ h1, h2, h3, h4, h5 { text-wrap: balance; word-break: keep-all; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(32px, 5vw, 72px); max-width: var(--page); min-height: min(860px, calc(100svh - var(--header))); margin: 0 auto; padding: clamp(28px, 4vw, 52px) var(--gutter) clamp(36px, 4vw, 52px); }
 .hero-kicker { display: inline-flex; padding: 8px 16px; border-radius: var(--r-pill); background: var(--surface); color: var(--charcoal); font-size: 14.5px; font-weight: 700; }
 .hero-title { margin: 26px 0 24px; font-size: clamp(46px, 7.2vw, 92px); line-height: 1.06; font-weight: 820; letter-spacing: -.05em; }
+/* A full sentence as the title (heroLines on a job page) needs a smaller size and more room between lines. */
+@media screen { .hero-title.is-sentence { font-size: clamp(27px, 3.85vw, 49px); line-height: 1.24; letter-spacing: -.045em; } }
+@media screen and (max-width: 960px) { .hero-title.is-sentence { font-size: clamp(23px, 7.5vw, 56px); } }
 .hero-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .hero-line > span { display: inline-block; }
 .hero-accent { background: linear-gradient(100deg, var(--primary) 0%, var(--primary-soft) 38%, var(--purple) 72%, var(--primary) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -193,6 +196,10 @@ h1, h2, h3, h4, h5 { text-wrap: balance; word-break: keep-all; }
 .card-tag { align-self: flex-start; padding: 5px 12px; border-radius: var(--r-pill); background: var(--surface); color: var(--charcoal); font-size: 13px; font-weight: 700; }
 .card-content h3 { font-size: 21px; line-height: 1.4; font-weight: 800; letter-spacing: -.035em; }
 .card-summary { color: var(--charcoal); font-size: 16px; line-height: 1.7; }
+.card-org { margin-top: -6px; color: var(--steel); font-size: 14.5px; line-height: 1.5; }
+.card-facts { display: grid; gap: 9px; padding-top: 14px; border-top: 1px solid var(--hairline-soft); }
+.card-fact { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; color: var(--charcoal); font-size: 15.5px; line-height: 1.5; }
+.card-fact b { color: var(--steel); font-size: 14px; font-weight: 700; line-height: 1.66; }
 .card-period { margin-top: auto; color: var(--steel); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .experience-card.is-filtered { display: none; }
 .empty-state { color: var(--steel); }

@@ -78,6 +78,9 @@
     return values.length ? `<dl class="case-facts ${extraClass}">${values.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${label === '수상' ? `<strong class="award">${escape(glue(value))}</strong>` : escape(glue(value))}</dd></div>`).join('')}</dl>` : '';
   }
 
+  // A short process line: which steps run by themselves and which are done by hand.
+  const processFlow = (steps) => steps?.length ? `<ol class="case-flow-line">${steps.map((step) => `<li class="${step.byHand ? 'is-hand' : 'is-auto'}"><span>${step.byHand ? '직접' : '자동화'}</span>${escape(glue(step.text))}</li>`).join('')}</ol>` : '';
+
   // One event in a timeline: date and place, the event's name, what was done, and press links as small chips.
   const safeLinks = (part) => [...(part.links ?? []), ...(part.link ? [part.link] : [])].filter((link) => /^https:\/\/[^\s"'<>]+$/.test(link?.url ?? ''));
   const eventEntry = (part) => {
@@ -105,7 +108,7 @@
     }, []);
     const process = blocks.map((part,index) => {
       if (part.events) return `<section class="case-step case-events-step"><div class="case-step-heading"><h4>${escape(group.eventsTitle ?? '행사 운영지원')}</h4></div><div class="case-step-content"><ol class="case-events">${part.events.map(eventEntry).join('')}</ol></div></section>`;
-      const contents = (part.subsections?.length ? part.subsections.map((sub) => `<section class="case-work-subsection"><h5>${escape(sub.title)}</h5>${list(sub.items)}</section>`).join('') : list(part.items)) + sourceLink(part.link);
+      const contents = (part.subsections?.length ? part.subsections.map((sub) => `<section class="case-work-subsection"><h5>${escape(sub.title)}</h5>${list(sub.items)}</section>`).join('') : list(part.items)) + processFlow(part.flow) + sourceLink(part.link);
       return part.subsections?.length ? `<details class="case-work"${index===0 ? ' open' : ''}><summary><h4>${escape(part.title)}</h4><span class="case-work-toggle" aria-hidden="true">＋</span></summary><div class="case-step-content">${contents}</div></details>` : `<section class="case-step"><div class="case-step-heading"><h4>${escape(part.title)}</h4></div><div class="case-step-content">${contents}</div></section>`;
     }).join('');
     return intro + context + `<div class="case-flow">${process}</div>` + gallery(selected,`${item.id}-${group.id}`) + (group.note ? `<aside class="case-note">${escape(group.note)}</aside>` : '');

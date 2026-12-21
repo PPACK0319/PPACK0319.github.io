@@ -92,12 +92,12 @@ h1, h2, h3, h4, h5 { text-wrap: balance; word-break: keep-all; }
 .hero-kicker { display: inline-flex; padding: 8px 16px; border-radius: var(--r-pill); background: var(--surface); color: var(--charcoal); font-size: 14.5px; font-weight: 700; }
 .hero-title { margin: 26px 0 24px; font-size: clamp(46px, 7.2vw, 92px); line-height: 1.06; font-weight: 820; letter-spacing: -.05em; }
 /* A full sentence as the title (heroLines on a job page) needs a smaller size and more room between lines. */
-@media screen { .hero-title.is-sentence { font-size: clamp(27px, 3.85vw, 49px); line-height: 1.24; letter-spacing: -.045em; } }
-@media screen and (max-width: 960px) { .hero-title.is-sentence { font-size: clamp(23px, 7.5vw, 56px); } }
+@media screen { .hero-title.is-sentence { font-size: clamp(40px, 5.3vw, 67px); line-height: 1.16; letter-spacing: -.05em; } }
+@media screen and (max-width: 960px) { .hero-title.is-sentence { font-size: clamp(32px, 10.6vw, 64px); } }
 .hero-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .hero-line > span { display: inline-block; }
 .hero-accent { background: linear-gradient(100deg, var(--primary) 0%, var(--primary-soft) 38%, var(--purple) 72%, var(--primary) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-lead { max-width: 640px; color: var(--charcoal); font-size: 19px; line-height: 1.75; }
+.hero-lead { max-width: 640px; white-space: pre-line; color: var(--charcoal); font-size: 19px; line-height: 1.75; }
 /* 2026-12-11 hero */
 .hero-skills-label { margin-top: 30px; color: var(--steel); font-size: 14px; font-weight: 700; }
 .hero-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; list-style: none; }

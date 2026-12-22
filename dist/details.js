@@ -13,7 +13,15 @@
   // so a line never ends on the number or modifier alone.
   // A short word joined by '·' (PM·기획, 서울대·건국대·고려대) stays on one line with the word after it.
   const joinDots = (word) => word.split('·').reduce((out, part, index, parts) => index === 0 ? part : out + (parts[index - 1].replace(/^[(‘"]+/, '').length <= 4 ? '\u2060·\u2060' : '·') + part, '');
-  const glue = (text) => String(text ?? '')
+  // The sales cases include counts with percentages and short Korean particles.
+  const sales = document.documentElement.dataset.portfolioVariant === 'sales';
+  const salesPhrases = text => text
+    .replace(/ · 현 /g,'\u00a0·\u00a0현\u00a0')
+    .replace(/([%)])(?=[가-힣])/g,'$1\u2060')
+    .replace(/(\d+건|기능|도구|축구대회)(?=\([\d지])/g,'$1\u2060')
+    .replace(/\d+명 중 \d+명|\d+건 중(?: \d+건)?|\d{4}년 \d+월|시범 수업(?: 후)?|시작 전|자동화한 뒤|볼 수|다를 수|화면 중|후원받기 위해|심층 멘토링 희망|소대별 챌린지|데이터 분석|행사장 세팅|현지 교류|학교 협력|수료증 전달|발표 기념|상단 바|이동 시간|지도 제작|간식 배부|용품 사용|공동 제작|교사 21명|출품 · ZIP-PICK/g,
+      match=>match.replaceAll(' ','\u00a0'));
+  const glue = (text) => (sales ? salesPhrases(String(text ?? '')) : String(text ?? ''))
     .replace(/(^|[\s(‘])(한|두|세|네|다섯|약|총|각) (?=\S)/g, '$1$2\u00a0')
     .replace(/(\d[\d,.]*만) (?=\d)/g, '$1\u00a0')
     .replace(/(\d[\d,.]*(?:개|명|곳|편|건|회|부|종|가지)) (?=팀|학교|학과|구단|시군|읍면동|주제|구간|범주|문항|안팎)/g, '$1\u00a0')
@@ -111,7 +119,12 @@
       const contents = (part.subsections?.length ? part.subsections.map((sub) => `<section class="case-work-subsection"><h5>${escape(sub.title)}</h5>${list(sub.items)}</section>`).join('') : list(part.items)) + processFlow(part.flow) + sourceLink(part.link);
       return part.subsections?.length ? `<details class="case-work"${index===0 ? ' open' : ''}><summary><h4>${escape(part.title)}</h4><span class="case-work-toggle" aria-hidden="true">＋</span></summary><div class="case-step-content">${contents}</div></details>` : `<section class="case-step"><div class="case-step-heading"><h4>${escape(part.title)}</h4></div><div class="case-step-content">${contents}</div></section>`;
     }).join('');
-    return intro + context + `<div class="case-flow">${process}</div>` + gallery(selected,`${item.id}-${group.id}`) + (group.note ? `<aside class="case-note">${escape(group.note)}</aside>` : '');
+    const table = group.measures;
+    const measures = table ? `<div class="case-measures"><table><caption>${escape(table.caption)}</caption>
+      <thead><tr>${table.headers.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead><tbody>
+      ${table.rows.map(([label,description,value]) => `<tr><th scope="row">${escape(label)}</th><td>${escape(salesPhrases(description))}</td><td>${escape(salesPhrases(value))}</td></tr>`).join('')}
+      </tbody></table><small>${escape(table.note)}</small></div>` : '';
+    return intro + context + `<div class="case-flow">${process}</div>` + measures + gallery(selected,`${item.id}-${group.id}`) + (group.note ? `<aside class="case-note">${escape(group.note)}</aside>` : '');
   }
 
   // Reflections (hrdFocus, group.learning) stay in content.js but are not rendered; the detail ends with photos.
@@ -130,7 +143,7 @@
     return {header,body,activeTab};
   }
 
-  function mount(root,item,initialTab) {
+  function mount(root,item,initialTab,onTab) {
     disposeCurrent();
     const controller = new AbortController();
     const options = {signal:controller.signal};
@@ -315,6 +328,7 @@
       panel.setAttribute('aria-labelledby',`case-tab-${index}`);
       activeSeen = new Set();
       panel.innerHTML = groupContent(item,groups[index],true);
+      onTab?.(index);
       panel.querySelectorAll('[data-carousel]').forEach(initGallery);
       root.scrollTo({top:Math.max(0,top),behavior:'instant'});
     }

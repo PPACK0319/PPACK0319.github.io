@@ -10,6 +10,8 @@
   const toast = $('#toast');
   const shared = window.PORTFOLIO_CONTENT ?? {experiences:[],awards:[],journey:[],certifications:[]};
   const variant = shared.variants?.[document.documentElement.dataset.portfolioVariant];
+  const linkTabs = Boolean(variant?.linkTabs);
+  const localPreview = linkTabs && location.protocol === 'file:';
   // A job page may word the shared experiences its own way (variant.details, keyed by experience id and tab id).
   // That wording goes into a copy made before anything reads it, so cards, links, awards, history and typed
   // links all open the same text, and the shared data and the other pages stay as they are.
@@ -28,6 +30,7 @@
   const {assetUrl} = window.PortfolioDetails;
   const labels = { hrd: '대표 경험', competition: '공모전·수상', activity: '대외활동', work: '실무·프로젝트' };
   let currentId = null;
+  let detailOrigin = null;
   let toastTimer;
   let viewerImages = [];
   let viewerIndex = 0;
@@ -42,6 +45,7 @@
   };
   function announce(message, error = false) {
     clearTimeout(toastTimer);
+    if (linkTabs) (dialog.open ? dialog : document.body).append(toast);
     toast.textContent = message;
     toast.classList.toggle('error', error);
     toast.hidden = false;
@@ -181,16 +185,22 @@
       return;
     }
     closeDialog(imageDialog);
+    if (linkTabs && !dialog.open) detailOrigin = fromHash ? null : location.hash;
     currentId = item.id;
-    const initialTab = tab ?? variant?.cards.find((card) => card.experience === id)?.tab;
+    const initialTab = tab ?? (linkTabs ? 0 : variant?.cards.find((card) => card.experience === id)?.tab);
     const rendered = window.PortfolioDetails.render(item,labels[item.type],initialTab);
     header.innerHTML = rendered.header;
     body.innerHTML = rendered.body;
     dialog.classList.add('experience-detail');
     $('#copyDetail').hidden = false;
     showDialog(dialog);
-    window.PortfolioDetails.mount(dialog,item,rendered.activeTab);
-    if (!fromHash && location.hash !== `#experience/${encodeURIComponent(id)}`) history.pushState({experience:id}, '', `#experience/${encodeURIComponent(id)}`);
+    const hashFor = index => `#experience/${encodeURIComponent(id)}` +
+      (linkTabs && index ? '/' + encodeURIComponent(item.detailGroups[index].id) : '');
+    const onTab = linkTabs ? index => history.replaceState({experience:id}, '', hashFor(index)) : null;
+    window.PortfolioDetails.mount(dialog,item,rendered.activeTab,onTab);
+    const hash = hashFor(rendered.activeTab);
+    if (!fromHash && location.hash !== hash) history.pushState({experience:id}, '', hash);
+    if (fromHash && linkTabs && location.hash !== hash) history.replaceState({experience:id}, '', hash);
   }
   function openProfile() {
     closeDialog(imageDialog);
@@ -200,10 +210,39 @@
     header.innerHTML = '<p class="detail-eyebrow">프로필</p><h2 id="detailTitle">박중훈 <span class="profile-english">Park JungHun</span></h2><div class="detail-takeaway"><span>한 줄 소개</span><p>' + escape(variant?.profileLine ?? '소통은 유연하게, AI는 능숙하게.') + '</p></div><p class="detail-summary">' + escape([...document.querySelectorAll('.profile-info > div[data-summary]')].map((row) => `${row.querySelector('dt').textContent} ${row.querySelector('dd').textContent}`).join(' · ')) + '</p>';
     body.innerHTML = section('학업', paragraph(content.profile?.education ?? '건국대학교 지리학과 / 기술경영학과 복수전공')) + section('학점', content.profile?.gpa ? paragraph([content.profile.gpa, content.profile.gpaNote].filter(Boolean).join(' · ')) : '') + section('자격증', content.certifications?.length ? list(content.certifications.map((cert) => `${cert.name}${cert.date ? ' · ' + cert.date : ''}`)) : '') + section('주요 이력', content.journey.map((row) => `<div class="profile-history"><strong>${escape(row.title)}</strong><p>${escape(row.period)}${row.periodNote ? ' · '+escape(row.periodNote) : ''} · ${escape(row.role)}</p></div>`).join('')) + section('학업·활동 수상', content.awards.some((award) => award.profile) ? list(content.awards.filter((award) => award.profile).map((award) => `${award.title} · ${award.award} · ${award.date}`)) : '') + section('다루는 도구', '<p>Excel · PowerPoint · 한글(HWP) · Word · ArcGIS · QGIS · AI(ChatGPT Codex, Claude Code)</p>');
     $('#copyDetail').hidden = true;
+    if (linkTabs) {
+      // Let dates and credentials wrap as separate fields in the narrow profile sheet.
+      const fields = dialog.querySelectorAll('.detail-summary, .detail-section p, .detail-section li, .profile-history strong');
+      for (const el of fields) {
+        const parts = el.textContent.split(/ · |(?<=[가-힣]) \/ /);
+        if (parts.length === 1 || el.matches('.profile-history strong')) {
+          el.textContent = window.PortfolioDetails.glue(el.textContent);
+          continue;
+        }
+        const row = document.createElement('span');
+        row.className = 'profile-parts';
+        for (const part of parts) {
+          const field = document.createElement('span');
+          field.textContent = window.PortfolioDetails.glue(part);
+          if (row.childElementCount) row.append(' ');
+          row.append(field);
+        }
+        el.replaceChildren(row);
+      }
+    }
     showDialog(dialog);
   }
   function clearDetailHash() {
-    if (location.hash.startsWith('#experience/')) history.replaceState(null, '', `${location.pathname}${location.search}#experiences`);
+    if (!location.hash.startsWith('#experience/')) return;
+    const destination = linkTabs ? detailOrigin : null;
+    history.replaceState(null, '', `${location.pathname}${location.search}${destination ?? '#experiences'}`);
+    // On direct entry there is no invoking button to restore focus to.
+    if (linkTabs && destination === null) {
+      const list = $('#experiences');
+      list.tabIndex = -1;
+      list.focus({preventScroll:true});
+      list.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
   function closeDialog(target) { if (target === dialog && imageDialog.open) imageDialog.close(); if (target.open) target.close(); }
   function showViewerImage(index) {
@@ -251,14 +290,28 @@
     target.addEventListener('close', () => {
       // Native close events are queued; a reopened dialog owns its new content.
       if (target.open) return;
-      if (target === dialog) { window.PortfolioDetails.clear(); clearDetailHash(); }
+      if (target === dialog) {
+        if (toast.parentElement === dialog) toast.hidden = true;
+        window.PortfolioDetails.clear();
+        clearDetailHash();
+      }
       // Native dialogs restore focus, including the image viewer's parent sheet.
     });
   }
+  if (localPreview) {
+    $('#copyDetail').textContent = '공개 링크 복사';
+    $('#sharePortfolio span').textContent = '포트폴리오 공개 링크 복사';
+  }
   async function copyLink(detail = false) {
-    const url = new URL(location.href); url.hash = detail && currentId ? `experience/${encodeURIComponent(currentId)}` : '';
-    try { await navigator.clipboard.writeText(url.href); announce(detail ? '이 경험의 링크를 복사했습니다.' : '포트폴리오 링크를 복사했습니다.'); }
-    catch { announce('링크를 복사하지 못했습니다. 주소창의 주소를 직접 복사해 주세요.', true); }
+    const url = new URL(localPreview ? $('meta[property="og:url"]').content : location.href);
+    url.hash = detail && currentId ? (linkTabs ? location.hash : `experience/${encodeURIComponent(currentId)}`) : '';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      announce(localPreview ? '공개 링크를 복사했습니다. 수정본은 배포 후 표시됩니다.' :
+        detail ? '이 경험의 링크를 복사했습니다.' : '포트폴리오 링크를 복사했습니다.');
+    } catch {
+      announce(localPreview ? '공개 링크를 복사하지 못했습니다.' : '링크를 복사하지 못했습니다. 주소창의 주소를 직접 복사해 주세요.', true);
+    }
   }
   function printSummary() { closeDialog(imageDialog); closeDialog(actionDialog); closeDialog(dialog); requestAnimationFrame(() => window.print()); }
   document.addEventListener('click', (event) => {
@@ -270,7 +323,10 @@
     if (card) openExperience(card.dataset.experience, false, card.hasAttribute('data-tab') ? Number(card.dataset.tab) : undefined);
   });
   $('#closeDetail').addEventListener('click', () => closeDialog(dialog));
-  $('#backToList').addEventListener('click', () => closeDialog(dialog));
+  $('#backToList').addEventListener('click', () => {
+    detailOrigin = null;
+    closeDialog(dialog);
+  });
   $('#copyDetail').addEventListener('click', () => copyLink(true));
   $('#profileOverview').addEventListener('click', openProfile);
   $('#quickActions').addEventListener('click', () => showDialog(actionDialog));
@@ -283,7 +339,17 @@
     const moved = variant?.movedAnchors?.[location.hash.slice(1)];
     if (moved) location.replace(`#${moved}`);
   }
-  function syncHash() { if (location.hash.startsWith('#experience/')) { let id; try { id = decodeURIComponent(location.hash.slice(12)); } catch { return; } openExperience(id, true); } else if (dialog.open && currentId) closeDialog(dialog); }
+  function syncHash() {
+    if (!location.hash.startsWith('#experience/')) {
+      if (dialog.open && currentId) closeDialog(dialog);
+      return;
+    }
+    let route;
+    try { route = decodeURIComponent(location.hash.slice(12)); } catch { return; }
+    const [id, group] = linkTabs ? route.split('/') : [route];
+    const index = group ? experienceById.get(id)?.detailGroups?.findIndex(entry => entry.id === group) : 0;
+    openExperience(id,true,linkTabs ? Math.max(index ?? 0, 0) : undefined);
+  }
   window.addEventListener('hashchange', () => { syncHash(); movedAnchor(); });
   window.addEventListener('popstate', syncHash);
   if (!content?.experiences?.length) { grid.setAttribute('aria-busy','false'); grid.innerHTML = '<p class="empty-state">경험 정보를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>'; announce('경험 정보를 불러오지 못했습니다.', true); return; }

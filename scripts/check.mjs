@@ -7,6 +7,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const dist=join(root,'dist');
 const errors=[];
 const check=(condition,message)=>{if(!condition)errors.push(message);};
+const plain=(text)=>text.replace(/<[^>]+>/g,'').replace(/&#8288;|&nbsp;|[\u2060\u00a0\s]/g,'');
 const exists=async(path)=>{try{return (await stat(path)).isFile();}catch{return false;}};
 const html=await readFile(join(dist,'index.html'),'utf8');
 const code=await readFile(join(dist,'content.js'),'utf8');
@@ -95,6 +96,65 @@ for (const slug of ['hrd','sales']) {
     if (entry.image) check(await exists(resolve(dist,entry.image.src)),`Missing competency image: ${slug}/${entry.id}`);
   }
   const links = [...variant.cards,...variant.competencies.flatMap((entry) => entry.links)];
+  if (slug === 'sales') {
+    links.push(...variant.highlights.filter(item => !item.section));
+    for (const item of variant.highlights.filter(item => item.section)) check(page.includes(`id="${item.section}"`) && page.includes(`<a href="#${item.section}">`), 'Key figure leads nowhere: ' + item.label);
+    const won = pattern => data.awards.filter(award => pattern.test(award.title)).length;
+    const prizes = variant.highlights.find(item => item.section === 'awards');
+    if (prizes) check(prizes.value === won(/공모전|경진대회|학술대회/) && prizes.note === `팀 공모전 ${won(/공모전|경진대회/)}회 · 학술대회 ${won(/학술대회/)}회`, 'Award count differs from the award list');
+    check(variant.strengths?.length === 4 && page.includes('class="self"'), 'Missing self introduction');
+    for (const [label,text] of variant.strengths) check(label?.trim() && plain(page).includes(plain(text)), 'Self introduction line missing from the page: ' + label);
+    for (const entry of variant.competencies) {
+      check(entry.links.length && entry.title?.trim() && Boolean(entry.stats?.[entry.keyStat]) && page.includes(`data-short="${entry.short}"`), 'Incomplete sales story: ' + entry.id);
+      // The page may join words so that lines break well; compare the wording without those marks.
+      const story = plain(page.split(`id="competency-${entry.id}"`)[1]?.split('</article>')[0] ?? '');
+      check(JSON.stringify(entry.steps?.map(([name]) => name)) === JSON.stringify(['문제','근거','실행','결과']), 'Case steps are out of order: ' + entry.id);
+      for (const [name,text] of entry.steps ?? []) check(text?.trim() && story.includes(plain(text)), `Case step missing from the page: ${entry.id}/${name}`);
+      check(entry.image?.alt?.trim() && entry.image.caption?.trim() && story.includes(plain(entry.image.caption)), 'Case photo has no description: ' + entry.id);
+      check(page.includes(`id="competency-${entry.id}"`), 'Missing story panel: ' + entry.id);
+      check(entry.stats?.length === 3 && entry.stats.every(stat => stat.text?.trim() && stat.label?.trim() && page.includes(`<b>${stat.text}</b>`)), 'Missing print figures: ' + entry.id);
+    }
+    for (const item of variant.highlights) check(item.part?.trim() && item.note?.trim() && plain(page).includes(plain(item.part)), 'Key figure does not say what the person did: ' + item.label);
+    const cases = [
+      ['koica','koica',5],['geocup','geocup',3],['kcci','education'],['kcci','team-mate'],
+      ['veterans','veterans',3],['shinhan','shinhan-insight',5],['kcci','camp',5]
+    ];
+    for (const [id,groupId,rowCount] of cases) {
+      const group = variant.details[id]?.groups?.[groupId];
+      const tab = byId.get(id)?.detailGroups.findIndex(g=>g.id===groupId);
+      check(group?.sections?.length && variant.cards.some(c=>c.experience===id && (c.tab??0)===tab), `Missing sales case: ${id}/${groupId}`);
+      if (rowCount) check(group?.measures?.rows?.length===rowCount, `Missing comparison rows: ${id}/${groupId}`);
+    }
+    const steps = variant.details.kcci.groups.education.sections.find(part=>part.flow)?.flow;
+    check(steps?.length === 5 && steps.every((step,i)=>Boolean(step.byHand)===(i>=3)), 'Confirmation review and delivery must remain manual');
+    const byCompetency = new Map(variant.competencies.map(entry=>[entry.id,entry]));
+    const onPage = text => plain(page).includes(plain(text));
+    // The survey table moved from the case to the KOICA sheet; its figures must still add up.
+    const demand = variant.details.koica.groups.koica.measures;
+    const surveyTotals = [124,109,99,68,71], bases = [169,41];
+    for (const [i,[label,...cells]] of demand.rows.entries()) {
+      const counts = cells.map(cell=>Number(cell.match(/\((\d+)건\)/)?.[1]));
+      check(counts.length === 2 && counts[0] + counts[1] === surveyTotals[i], 'Incorrect survey total: ' + label);
+      counts.forEach((count,k) => check(cells[k] === `${(100*count/bases[k]).toFixed(1)}% (${count}건)` && demand.headers[k+1].endsWith(` ${bases[k]}건`), 'Incorrect survey rate: ' + label));
+      check(demand.note.includes(`${label} ${surveyTotals[i]}건(${(100*surveyTotals[i]/210).toFixed(1)}%)`), 'Survey note out of date: ' + label);
+    }
+    const retold = JSON.stringify(variant.details.koica.groups.koica.sections);
+    check(retold.includes('109건 중 60건') && retold.includes('합계 66건(60.6%)'), 'Skill level finding is missing');
+    const {goal,stages:managed} = byCompetency.get('analysis');
+    check(goal.base === 314 && goal.target === 157 && goal.reached === 215 && page.includes('width:68.5%') && page.includes('width:50.0%'), 'Incorrect response goal');
+    check(managed.length === 4 && managed.every(stage=>stage.items.every(onPage)), 'Missing performance management stages');
+    const {shift} = byCompetency.get('improvement');
+    check(shift.length === 4 && shift.every((row,i)=>Boolean(row.byHand)===(i===3) && onPage(row.was) && onPage(row.now)), 'Before and after of the automation is incomplete');
+    const {stages:event,crowd,stats:[people]} = byCompetency.get('execution');
+    const joined = crowd.reduce((sum,[,n]) => sum+n,0), program = JSON.stringify(variant.details.kcci.groups);
+    check(people.text === `${joined}명` && plain(page).includes(plain(`주관행사 누적 참가인원 ${joined}명`)), 'Participant total differs from its parts');
+    check(['취업캠프 5회 운영, 누적 56명','멘토·멘티 33명','4기 19명','멘토·멘티 16명'].every(text => program.includes(text)) && JSON.stringify(crowd.map(([,n]) => n)) === '[56,33,19,16]', 'Participant numbers have no source in the detail view');
+    check(JSON.stringify(event.map(({name,doc})=>[name,doc])) === JSON.stringify([['기획','원품의'],['실행','진행 및 사회'],['결과보고','지출품의']]) && event.every(stage=>stage.items.every(onPage)), 'Ceremony stages are incomplete');
+    check(variant.supplies.reduce((sum,[,n])=>sum+n,0) === 720, 'Drinks do not add up to 720');
+    check(!page.includes('id="competencyStack"') && page.includes('sales.js') && page.includes('sales.css'), 'Wrong sales layout');
+  } else {
+    check(!page.includes('sales.js') && !page.includes('sales.css'), 'Sales layout loaded on another variant');
+  }
   for (const {experience,tab} of links) {
     const item = byId.get(experience);
     check(Boolean(item),`Invalid experience link: ${slug}/${experience}`);
@@ -108,6 +168,11 @@ for (const slug of ['hrd','sales']) {
       check(Boolean(item?.detailGroups.some((entry) => entry.id === groupId)),`Own wording has no tab: ${slug}/${id}/${groupId}`);
       check(group.role === undefined || Boolean(group.role.trim()),`Empty role: ${slug}/${id}/${groupId}`);
       check(group.sections === undefined || group.sections.length > 0,`Empty detail group: ${slug}/${id}/${groupId}`);
+      if (group.measures) {
+        const {caption,headers,rows,note} = group.measures;
+        const complete = row => row?.length===3 && row.every(x=>x.trim());
+        check(caption?.trim() && note?.trim() && complete(headers) && rows?.length && rows.every(complete), `Incomplete measurement table: ${slug}/${id}/${groupId}`);
+      }
       for (const part of group.sections ?? []) check(Boolean(part.title?.trim() && part.items?.length && part.items.every((text) => typeof text === 'string' && text.trim())),`Invalid structured section: ${slug}/${id}/${groupId}`);
       for (const name of group.imageFiles ?? []) check(names.has(name),`Unmapped group image: ${slug}/${id}/${groupId}/${name}`);
     }

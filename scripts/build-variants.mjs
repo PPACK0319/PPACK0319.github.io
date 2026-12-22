@@ -1,11 +1,13 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
+import {salesPage} from './sales-page.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const template = await readFile(new URL('index.html', dist), 'utf8');
 const context = {window: {}};
 runInNewContext(await readFile(new URL('content.js', dist), 'utf8'), context, {timeout: 1000});
-const {variants} = context.window.PORTFOLIO_CONTENT;
+const content = context.window.PORTFOLIO_CONTENT;
+const {variants} = content;
 // Job pages live at hard-to-guess folders listed outside dist, so the served files never name them.
 const paths = JSON.parse(await readFile(new URL('variant-paths.json', import.meta.url), 'utf8'));
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -63,8 +65,16 @@ for (const slug of ['hrd', 'sales']) {
       `<li class="highlight"><span class="highlight-value"><span data-count="${Number(value)}">${String(Number(value)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span><small>${escape(suffix)}</small></span><span class="highlight-label">${escape(label)}</span><span class="highlight-note">${escape(note)}</span></li>`).join('');
     substitutions.push([/<ul class="highlight-list" id="highlightList"[^>]*>.*?<\/ul>/, `<ul class="highlight-list" id="highlightList" aria-label="숫자로 보는 활동" data-reveal>${figures}</ul>`]);
   }
-  const html = substitutions.reduce((page, [pattern, replacement]) => substitute(page, pattern, replacement), template)
+  const common = substitutions.reduce((page, [pattern, replacement]) => substitute(page, pattern, replacement), template);
+  let html = (slug === 'sales' ? salesPage(common, variant, escape, substitute, content) : common)
     .replace(/\b(src|href)="\.\//g, '$1="../');
+  // For a local file:// preview Chromium blocks the cross-file font request.
+  // Keep the font cacheable on GitHub Pages and inline it only on request.
+  if (slug === 'sales' && process.argv.includes('--inline-font')) {
+    const font = await readFile(new URL('assets/fonts/PJHSans-Variable.woff2',dist));
+    const style = `<style>@font-face{font-family:PJHPreview;src:url("data:font/woff2;base64,${font.toString('base64')}") format("woff2");font-weight:45 920}html:root{font-family:PJHPreview,Pretendard,sans-serif}</style>`;
+    html = substitute(html, /<link rel="preload" [^>]*as="font"[^>]*>/, style);
+  }
 
   const directory = new URL(`${path}/`, dist);
   await mkdir(directory, {recursive: true});
